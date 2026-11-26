@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 19:45:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "agent",
+  "run",
+  "prospect",
+  "reply",
+  "cb1",
+  "status",
+  "model",
+  "started_on",
+  "ended_on",
+  "tokens_in",
+  "tokens_out",
+  "web_searches",
+  "est_cost",
+  "sec_io",
+  "input",
+  "output",
+  "error"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "HQ Agent",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "run",
+   "fieldtype": "Link",
+   "label": "Run",
+   "options": "HQ Run",
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "in_list_view": 1,
+   "read_only": 1,
+   "idx": 3
+  },
+  {
+   "fieldname": "reply",
+   "fieldtype": "Link",
+   "label": "Reply",
+   "options": "HQ Reply",
+   "read_only": 1,
+   "idx": 4
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Queued\nRunning\nCompleted\nFailed\nSkipped",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "idx": 6
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1,
+   "idx": 7
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Datetime",
+   "label": "Ended On",
+   "read_only": 1,
+   "idx": 9
+  },
+  {
+   "fieldname": "tokens_in",
+   "fieldtype": "Int",
+   "label": "Input Tokens",
+   "read_only": 1,
+   "idx": 10
+  },
+  {
+   "fieldname": "tokens_out",
+   "fieldtype": "Int",
+   "label": "Output Tokens",
+   "read_only": 1,
+   "idx": 11
+  },
+  {
+   "fieldname": "web_searches",
+   "fieldtype": "Int",
+   "label": "Web Searches",
+   "read_only": 1,
+   "idx": 12
+  },
+  {
+   "fieldname": "est_cost",
+   "fieldtype": "Float",
+   "label": "Est. Cost (USD)",
+   "read_only": 1,
+   "precision": "4",
+   "idx": 13
+  },
+  {
+   "fieldname": "sec_io",
+   "fieldtype": "Section Break",
+   "label": "Input / Output",
+   "idx": 14
+  },
+  {
+   "fieldname": "input",
+   "fieldtype": "Long Text",
+   "label": "Input",
+   "read_only": 1,
+   "idx": 15
+  },
+  {
+   "fieldname": "output",
+   "fieldtype": "Long Text",
+   "label": "Output",
+   "read_only": 1,
+   "idx": 16
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Long Text",
+   "label": "Error",
+   "read_only": 1,
+   "idx": 17
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 19:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Agent Task",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HQ Approver",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "TASK-.######",
+ "naming_rule": "Expression (old style)"
+}

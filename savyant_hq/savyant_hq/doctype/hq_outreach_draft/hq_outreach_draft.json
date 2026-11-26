@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 19:45:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "prospect",
+  "channel",
+  "draft_type",
+  "to_email",
+  "cb1",
+  "status",
+  "sequence_no",
+  "reply",
+  "created_by_agent",
+  "sec_msg",
+  "subject",
+  "body",
+  "sec_appr",
+  "approved_by",
+  "approved_on",
+  "cb2",
+  "sent_on",
+  "reject_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "Email\nLinkedIn",
+   "default": "Email",
+   "in_list_view": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "draft_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "First Touch\nFollow-up 1\nFollow-up 2\nFollow-up 3\nReply",
+   "in_list_view": 1,
+   "idx": 3
+  },
+  {
+   "fieldname": "to_email",
+   "fieldtype": "Data",
+   "label": "To",
+   "options": "Email",
+   "idx": 4
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Approval\nApproved\nSent\nRejected",
+   "default": "Pending Approval",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 6
+  },
+  {
+   "fieldname": "sequence_no",
+   "fieldtype": "Int",
+   "label": "Sequence No",
+   "read_only": 1,
+   "idx": 7
+  },
+  {
+   "fieldname": "reply",
+   "fieldtype": "Link",
+   "label": "In Response To",
+   "options": "HQ Reply",
+   "read_only": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "created_by_agent",
+   "fieldtype": "Link",
+   "label": "Created By Agent",
+   "options": "HQ Agent",
+   "read_only": 1,
+   "idx": 9
+  },
+  {
+   "fieldname": "sec_msg",
+   "fieldtype": "Section Break",
+   "label": "Message",
+   "idx": 10
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "idx": 11
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Long Text",
+   "label": "Body",
+   "reqd": 1,
+   "idx": 12
+  },
+  {
+   "fieldname": "sec_appr",
+   "fieldtype": "Section Break",
+   "label": "Approval",
+   "idx": 13
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1,
+   "idx": 14
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1,
+   "idx": 15
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 16
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent On",
+   "read_only": 1,
+   "idx": 17
+  },
+  {
+   "fieldname": "reject_reason",
+   "fieldtype": "Small Text",
+   "label": "Reject Reason",
+   "read_only": 1,
+   "idx": 18
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 19:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Outreach Draft",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HQ Approver",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "DRAFT-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "subject"
+}

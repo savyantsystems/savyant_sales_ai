@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 19:45:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "trigger",
+  "started_on",
+  "ended_on",
+  "cb1",
+  "tasks_completed",
+  "tasks_failed",
+  "tokens_in",
+  "tokens_out",
+  "est_cost",
+  "sec_sum",
+  "summary"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Queued\nRunning\nCompleted\nCompleted with Errors\nBudget Stopped\nFailed",
+   "default": "Queued",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "trigger",
+   "fieldtype": "Select",
+   "label": "Trigger",
+   "options": "Scheduled\nManual",
+   "in_list_view": 1,
+   "read_only": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1,
+   "in_list_view": 1,
+   "idx": 3
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Datetime",
+   "label": "Ended On",
+   "read_only": 1,
+   "idx": 4
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "tasks_completed",
+   "fieldtype": "Int",
+   "label": "Tasks Completed",
+   "read_only": 1,
+   "idx": 6
+  },
+  {
+   "fieldname": "tasks_failed",
+   "fieldtype": "Int",
+   "label": "Tasks Failed",
+   "read_only": 1,
+   "idx": 7
+  },
+  {
+   "fieldname": "tokens_in",
+   "fieldtype": "Int",
+   "label": "Input Tokens",
+   "read_only": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "tokens_out",
+   "fieldtype": "Int",
+   "label": "Output Tokens",
+   "read_only": 1,
+   "idx": 9
+  },
+  {
+   "fieldname": "est_cost",
+   "fieldtype": "Float",
+   "label": "Est. Cost (USD)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "4",
+   "idx": 10
+  },
+  {
+   "fieldname": "sec_sum",
+   "fieldtype": "Section Break",
+   "label": "Summary",
+   "idx": 11
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Long Text",
+   "label": "Summary",
+   "read_only": 1,
+   "idx": 12
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 19:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HQ Approver",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "HQ-RUN-.#####",
+ "naming_rule": "Expression (old style)"
+}

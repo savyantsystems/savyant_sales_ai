@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 19:45:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_name",
+  "role_key",
+  "agent_type",
+  "cb1",
+  "enabled",
+  "sequence",
+  "model_tier",
+  "custom_model",
+  "sec_desc",
+  "description",
+  "tools",
+  "sec_prompt",
+  "system_prompt"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent_name",
+   "fieldtype": "Data",
+   "label": "Agent Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "role_key",
+   "fieldtype": "Select",
+   "label": "Role",
+   "options": "lead_finder\nlead_researcher\nlead_verifier\nlead_scorer\ncontact_finder\ncrm_sync\noutreach_writer\nfollowup_manager\nreply_classifier\nmeeting_scheduler\nreporter",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "agent_type",
+   "fieldtype": "Select",
+   "label": "Agent Type",
+   "options": "LLM\nRule",
+   "default": "LLM",
+   "in_list_view": 1,
+   "idx": 3
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 4
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1,
+   "idx": 5
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "idx": 6
+  },
+  {
+   "fieldname": "model_tier",
+   "fieldtype": "Select",
+   "label": "Model Tier",
+   "options": "Default\nFast",
+   "default": "Default",
+   "depends_on": "eval:doc.agent_type=='LLM'",
+   "idx": 7
+  },
+  {
+   "fieldname": "custom_model",
+   "fieldtype": "Data",
+   "label": "Custom Model (optional)",
+   "depends_on": "eval:doc.agent_type=='LLM'",
+   "idx": 8
+  },
+  {
+   "fieldname": "sec_desc",
+   "fieldtype": "Section Break",
+   "label": "Description",
+   "idx": 9
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What this agent does",
+   "idx": 10
+  },
+  {
+   "fieldname": "tools",
+   "fieldtype": "Small Text",
+   "label": "Tools (comma separated)",
+   "depends_on": "eval:doc.agent_type=='LLM'",
+   "idx": 11
+  },
+  {
+   "fieldname": "sec_prompt",
+   "fieldtype": "Section Break",
+   "label": "System Prompt",
+   "depends_on": "eval:doc.agent_type=='LLM'",
+   "idx": 12
+  },
+  {
+   "fieldname": "system_prompt",
+   "fieldtype": "Code",
+   "label": "System Prompt",
+   "options": "Markdown",
+   "idx": 13
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 19:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Agent",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HQ Approver",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "sequence",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:agent_name",
+ "naming_rule": "By fieldname",
+ "title_field": "agent_name"
+}

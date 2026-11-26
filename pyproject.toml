@@ -1,0 +1,26 @@
+[project]
+name = "savyant_hq"
+authors = [
+    { name = "Savyant Systems", email = "info@savyantsystems.com" }
+]
+description = "Savyant HQ: a team of 11 Claude-powered AI agents for lead generation and outreach, built on Frappe"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # requests and beautifulsoup4 already ship with Frappe
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.format]
+indent-style = "tab"

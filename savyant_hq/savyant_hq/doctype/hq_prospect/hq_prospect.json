@@ -1,0 +1,357 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 19:45:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company_name",
+  "region",
+  "country",
+  "city",
+  "website",
+  "industry",
+  "cb1",
+  "status",
+  "fit_score",
+  "verified",
+  "do_not_contact",
+  "registration_number",
+  "employee_estimate",
+  "sec_signal",
+  "buying_signal",
+  "signal_summary",
+  "cb2",
+  "score_reason",
+  "verification_note",
+  "sec_contact",
+  "contact_name",
+  "contact_role",
+  "cb3",
+  "contact_email",
+  "contact_linkedin",
+  "contact_source",
+  "sec_evidence",
+  "evidence",
+  "sec_meta",
+  "source_agent",
+  "found_in_run",
+  "erpnext_lead",
+  "last_contacted_on",
+  "cb4",
+  "scored",
+  "contact_checked",
+  "website_domain",
+  "dedupe_key",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Select",
+   "label": "Region",
+   "options": "India\nUK\nEurope\nUAE",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country",
+   "idx": 3
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "idx": 4
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL",
+   "idx": 5
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry",
+   "in_standard_filter": 1,
+   "idx": 6
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 7
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nResearched\nVerified\nRejected\nUnqualified\nContacted\nReplied\nInterested\nMeeting\nNo Response\nNot Interested\nConverted",
+   "default": "New",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "fit_score",
+   "fieldtype": "Int",
+   "label": "Fit Score",
+   "in_list_view": 1,
+   "idx": 9
+  },
+  {
+   "fieldname": "verified",
+   "fieldtype": "Check",
+   "label": "Verified (2+ sources)",
+   "idx": 10
+  },
+  {
+   "fieldname": "do_not_contact",
+   "fieldtype": "Check",
+   "label": "Do Not Contact",
+   "idx": 11
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Registration Number",
+   "idx": 12
+  },
+  {
+   "fieldname": "employee_estimate",
+   "fieldtype": "Data",
+   "label": "Employee Estimate",
+   "idx": 13
+  },
+  {
+   "fieldname": "sec_signal",
+   "fieldtype": "Section Break",
+   "label": "Buying Signal",
+   "idx": 14
+  },
+  {
+   "fieldname": "buying_signal",
+   "fieldtype": "Data",
+   "label": "Buying Signal",
+   "in_list_view": 1,
+   "idx": 15
+  },
+  {
+   "fieldname": "signal_summary",
+   "fieldtype": "Small Text",
+   "label": "Signal Summary",
+   "idx": 16
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 17
+  },
+  {
+   "fieldname": "score_reason",
+   "fieldtype": "Small Text",
+   "label": "Score Reason",
+   "read_only": 1,
+   "idx": 18
+  },
+  {
+   "fieldname": "verification_note",
+   "fieldtype": "Small Text",
+   "label": "Verification Note",
+   "idx": 19
+  },
+  {
+   "fieldname": "sec_contact",
+   "fieldtype": "Section Break",
+   "label": "Contact",
+   "idx": 20
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Name",
+   "idx": 21
+  },
+  {
+   "fieldname": "contact_role",
+   "fieldtype": "Data",
+   "label": "Contact Role",
+   "idx": 22
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 23
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email",
+   "idx": 24
+  },
+  {
+   "fieldname": "contact_linkedin",
+   "fieldtype": "Data",
+   "label": "Contact LinkedIn",
+   "options": "URL",
+   "idx": 25
+  },
+  {
+   "fieldname": "contact_source",
+   "fieldtype": "Data",
+   "label": "Contact Source URL",
+   "options": "URL",
+   "idx": 26
+  },
+  {
+   "fieldname": "sec_evidence",
+   "fieldtype": "Section Break",
+   "label": "Evidence",
+   "idx": 27
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Table",
+   "label": "Evidence",
+   "options": "HQ Prospect Evidence",
+   "idx": 28
+  },
+  {
+   "fieldname": "sec_meta",
+   "fieldtype": "Section Break",
+   "label": "Pipeline",
+   "collapsible": 1,
+   "idx": 29
+  },
+  {
+   "fieldname": "source_agent",
+   "fieldtype": "Link",
+   "label": "Found By Agent",
+   "options": "HQ Agent",
+   "read_only": 1,
+   "idx": 30
+  },
+  {
+   "fieldname": "found_in_run",
+   "fieldtype": "Link",
+   "label": "Found In Run",
+   "options": "HQ Run",
+   "read_only": 1,
+   "idx": 31
+  },
+  {
+   "fieldname": "erpnext_lead",
+   "fieldtype": "Data",
+   "label": "ERPNext Lead",
+   "read_only": 1,
+   "idx": 32
+  },
+  {
+   "fieldname": "last_contacted_on",
+   "fieldtype": "Datetime",
+   "label": "Last Contacted On",
+   "read_only": 1,
+   "idx": 33
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break",
+   "idx": 34
+  },
+  {
+   "fieldname": "scored",
+   "fieldtype": "Check",
+   "label": "Scored",
+   "read_only": 1,
+   "idx": 35
+  },
+  {
+   "fieldname": "contact_checked",
+   "fieldtype": "Check",
+   "label": "Contact Search Done",
+   "read_only": 1,
+   "idx": 36
+  },
+  {
+   "fieldname": "website_domain",
+   "fieldtype": "Data",
+   "label": "Website Domain",
+   "read_only": 1,
+   "search_index": 1,
+   "idx": 37
+  },
+  {
+   "fieldname": "dedupe_key",
+   "fieldtype": "Data",
+   "label": "Dedupe Key",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1,
+   "length": 180,
+   "idx": 38
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "idx": 39
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 19:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Prospect",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HQ Approver",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "PROS-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "company_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "company_name,country,status"
+}
