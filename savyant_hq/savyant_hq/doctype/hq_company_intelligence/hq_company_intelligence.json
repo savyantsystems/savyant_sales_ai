@@ -1,0 +1,211 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "prospect",
+  "company_name",
+  "last_research_date",
+  "sb_55",
+  "company_description",
+  "business_model",
+  "operational_analysis",
+  "sb_56",
+  "erp_analysis",
+  "business_challenges",
+  "expansion_signals",
+  "buying_intent",
+  "possible_requirements",
+  "sb_57",
+  "service_fit",
+  "decision_maker_analysis",
+  "recommended_outreach",
+  "recommended_next_action",
+  "sb_58",
+  "research_findings",
+  "verification_sources",
+  "evidence_summary"
+ ],
+ "fields": [
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "prospect.company_name",
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Company Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_research_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Last Research Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_55",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "fieldname": "company_description",
+   "fieldtype": "Long Text",
+   "label": "Company Description"
+  },
+  {
+   "fieldname": "business_model",
+   "fieldtype": "Long Text",
+   "label": "Business Model"
+  },
+  {
+   "fieldname": "operational_analysis",
+   "fieldtype": "Long Text",
+   "label": "Operational Analysis"
+  },
+  {
+   "fieldname": "sb_56",
+   "fieldtype": "Section Break",
+   "label": "ERP & Requirements"
+  },
+  {
+   "fieldname": "erp_analysis",
+   "fieldtype": "Long Text",
+   "label": "ERP Analysis"
+  },
+  {
+   "fieldname": "business_challenges",
+   "fieldtype": "Long Text",
+   "label": "Potential ERP Challenges"
+  },
+  {
+   "fieldname": "expansion_signals",
+   "fieldtype": "Long Text",
+   "label": "Expansion Signals"
+  },
+  {
+   "fieldname": "buying_intent",
+   "fieldtype": "Long Text",
+   "label": "Buying Intent"
+  },
+  {
+   "fieldname": "possible_requirements",
+   "fieldtype": "Long Text",
+   "label": "Possible Business Requirements"
+  },
+  {
+   "fieldname": "sb_57",
+   "fieldtype": "Section Break",
+   "label": "Sales Intelligence (VP of Sales)"
+  },
+  {
+   "fieldname": "service_fit",
+   "fieldtype": "Long Text",
+   "label": "Savyant Service Fit"
+  },
+  {
+   "fieldname": "decision_maker_analysis",
+   "fieldtype": "Long Text",
+   "label": "Decision Maker Analysis"
+  },
+  {
+   "fieldname": "recommended_outreach",
+   "fieldtype": "Long Text",
+   "label": "Recommended Outreach Approach"
+  },
+  {
+   "fieldname": "recommended_next_action",
+   "fieldtype": "Small Text",
+   "label": "Recommended Next Action"
+  },
+  {
+   "fieldname": "sb_58",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "research_findings",
+   "fieldtype": "Long Text",
+   "label": "Research Findings"
+  },
+  {
+   "fieldname": "verification_sources",
+   "fieldtype": "Long Text",
+   "label": "Verification Sources"
+  },
+  {
+   "fieldname": "evidence_summary",
+   "fieldtype": "Long Text",
+   "label": "Evidence Summary"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Company Intelligence",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company_name"
+}

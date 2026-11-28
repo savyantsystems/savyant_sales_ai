@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "autoname": "SCORE-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "prospect",
+  "run",
+  "is_latest",
+  "cb_61",
+  "total_score",
+  "priority",
+  "conversion_probability",
+  "confidence_level",
+  "sb_62",
+  "buying_intent_score",
+  "icp_fit_score",
+  "migration_opportunity_score",
+  "company_growth_score",
+  "cb_63",
+  "decision_maker_score",
+  "signal_strength_score",
+  "evidence_quality_score",
+  "sb_64",
+  "scoring_explanation",
+  "conversion_reasons",
+  "major_risks",
+  "missing_information",
+  "recommended_action"
+ ],
+ "fields": [
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "reqd": 1
+  },
+  {
+   "fieldname": "run",
+   "fieldtype": "Link",
+   "label": "Run",
+   "options": "HQ Run"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_latest",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Is Latest"
+  },
+  {
+   "fieldname": "cb_61",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_score",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Score"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "\nHOT\nWARM\nLOW PRIORITY\nREJECT / NURTURE"
+  },
+  {
+   "description": "AI estimate, not a statistically validated probability",
+   "fieldname": "conversion_probability",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Est. Conversion Probability"
+  },
+  {
+   "fieldname": "confidence_level",
+   "fieldtype": "Select",
+   "label": "Confidence Level",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fieldname": "sb_62",
+   "fieldtype": "Section Break",
+   "label": "Components"
+  },
+  {
+   "fieldname": "buying_intent_score",
+   "fieldtype": "Int",
+   "label": "Actual ERP Buying Intent"
+  },
+  {
+   "fieldname": "icp_fit_score",
+   "fieldtype": "Int",
+   "label": "Business & ICP Fit"
+  },
+  {
+   "fieldname": "migration_opportunity_score",
+   "fieldtype": "Int",
+   "label": "ERP Migration Opportunity"
+  },
+  {
+   "fieldname": "company_growth_score",
+   "fieldtype": "Int",
+   "label": "Company Size & Growth"
+  },
+  {
+   "fieldname": "cb_63",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decision_maker_score",
+   "fieldtype": "Int",
+   "label": "Decision-Maker Availability"
+  },
+  {
+   "fieldname": "signal_strength_score",
+   "fieldtype": "Int",
+   "label": "Buying Signal Strength"
+  },
+  {
+   "fieldname": "evidence_quality_score",
+   "fieldtype": "Int",
+   "label": "Data & Evidence Quality"
+  },
+  {
+   "fieldname": "sb_64",
+   "fieldtype": "Section Break",
+   "label": "Explanation"
+  },
+  {
+   "fieldname": "scoring_explanation",
+   "fieldtype": "Long Text",
+   "label": "Scoring Explanation"
+  },
+  {
+   "fieldname": "conversion_reasons",
+   "fieldtype": "Long Text",
+   "label": "Conversion Reasons"
+  },
+  {
+   "fieldname": "major_risks",
+   "fieldtype": "Long Text",
+   "label": "Major Risks"
+  },
+  {
+   "fieldname": "missing_information",
+   "fieldtype": "Long Text",
+   "label": "Missing Information"
+  },
+  {
+   "fieldname": "recommended_action",
+   "fieldtype": "Small Text",
+   "label": "Recommended Action"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Lead Score",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "autoname": "format:PERF-{reporting_date}-{agent}",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "agent",
+  "reporting_date",
+  "total_tasks",
+  "successful_tasks",
+  "failed_tasks",
+  "cb_82",
+  "success_rate",
+  "avg_execution_time",
+  "token_consumption",
+  "api_cost",
+  "quality_score",
+  "sb_83",
+  "performance_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agent",
+   "options": "HQ Agent",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reporting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reporting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_tasks",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Tasks"
+  },
+  {
+   "fieldname": "successful_tasks",
+   "fieldtype": "Int",
+   "label": "Successful Tasks"
+  },
+  {
+   "fieldname": "failed_tasks",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Failed Tasks"
+  },
+  {
+   "fieldname": "cb_82",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "success_rate",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Success Rate"
+  },
+  {
+   "fieldname": "avg_execution_time",
+   "fieldtype": "Float",
+   "label": "Average Execution Time (s)"
+  },
+  {
+   "fieldname": "token_consumption",
+   "fieldtype": "Int",
+   "label": "Token Consumption"
+  },
+  {
+   "fieldname": "api_cost",
+   "fieldtype": "Currency",
+   "label": "API Cost (USD)",
+   "options": "USD"
+  },
+  {
+   "description": "Share of this agent's outputs that passed the next quality gate",
+   "fieldname": "quality_score",
+   "fieldtype": "Percent",
+   "label": "Quality Score"
+  },
+  {
+   "fieldname": "sb_83",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "performance_notes",
+   "fieldtype": "Small Text",
+   "label": "Performance Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Agent Performance",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "reporting_date",
+ "sort_order": "DESC",
+ "states": []
+}

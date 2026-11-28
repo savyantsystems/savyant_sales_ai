@@ -1,0 +1,7 @@
+{
+  "name": "savyant_hq",
+  "private": true,
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

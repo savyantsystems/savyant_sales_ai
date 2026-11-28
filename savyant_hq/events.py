@@ -3,7 +3,7 @@
 import frappe
 from frappe.utils import now_datetime, parse_addr
 
-from savyant_hq.engine.utils import html_to_text, log_event
+from savyant_hq.utils import html_to_text, log_event
 
 
 def on_communication(doc, method=None):
@@ -43,13 +43,13 @@ def _handle(doc):
 	).insert(ignore_permissions=True)
 
 	p = frappe.get_doc("HQ Prospect", prospect)
-	if p.status in ("Contacted", "No Response", "Verified"):
+	if p.status in ("Contacted", "No Response", "Draft Ready", "Scored", "Qualified"):
 		p.status = "Replied"
 		p.save(ignore_permissions=True)
 
 	log_event(step_type="Info", tool_name="inbound_reply", content=f"Reply {reply.name} from {email} for {prospect}")
 	frappe.enqueue(
-		"savyant_hq.engine.pipeline.classify_reply_now",
+		"savyant_hq.orchestration.orchestrator.classify_reply_now",
 		reply=reply.name,
 		queue="default",
 		enqueue_after_commit=True,

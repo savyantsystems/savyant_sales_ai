@@ -1,0 +1,19 @@
+{
+ "app": "savyant_hq",
+ "creation": "2026-11-26 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 101,
+ "label": "Savyant HQ",
+ "link": "/desk/savyant-hq",
+ "link_type": "External",
+ "logo_url": "/assets/savyant_hq/images/savyant-hq.svg",
+ "modified": "2026-11-26 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Savyant HQ",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

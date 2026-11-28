@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Savyant HQ">
+  <rect width="96" height="96" rx="22" fill="#1e1b4b"/>
+  <g stroke="#a5b4fc" stroke-width="3" stroke-linecap="round">
+    <path d="M48 48L26 30M48 48L70 30M48 48L26 66M48 48L70 66"/>
+  </g>
+  <circle cx="48" cy="48" r="11" fill="#facc15"/>
+  <g fill="#a5b4fc"><circle cx="26" cy="30" r="7"/><circle cx="70" cy="30" r="7"/><circle cx="26" cy="66" r="7"/><circle cx="70" cy="66" r="7"/></g>
+</svg>

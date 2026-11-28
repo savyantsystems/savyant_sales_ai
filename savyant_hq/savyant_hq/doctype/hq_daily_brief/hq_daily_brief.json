@@ -1,93 +1,228 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "BRIEF-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "brief_date",
   "run",
   "headline",
   "emailed",
-  "sec_c",
+  "cb_79",
+  "daily_target",
+  "total_discovered",
+  "total_qualified",
+  "total_rejected",
+  "ai_cost",
+  "ai_tokens",
+  "sb_80",
+  "region_summary",
+  "industry_summary",
+  "erp_summary",
+  "top_prospects",
+  "agent_performance",
+  "draft_summary",
+  "pending_actions",
+  "recommended_actions",
+  "shortfall_note",
+  "sb_81",
   "content"
  ],
  "fields": [
   {
    "fieldname": "brief_date",
    "fieldtype": "Date",
-   "label": "Date",
    "in_list_view": 1,
-   "idx": 1
+   "label": "Report Date"
   },
   {
    "fieldname": "run",
    "fieldtype": "Link",
    "label": "Run",
-   "options": "HQ Run",
-   "idx": 2
+   "options": "HQ Run"
   },
   {
    "fieldname": "headline",
    "fieldtype": "Data",
-   "label": "Headline",
    "in_list_view": 1,
-   "idx": 3
+   "label": "Headline"
   },
   {
    "fieldname": "emailed",
    "fieldtype": "Check",
    "label": "Emailed",
-   "read_only": 1,
-   "idx": 4
+   "read_only": 1
   },
   {
-   "fieldname": "sec_c",
+   "fieldname": "cb_79",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "daily_target",
+   "fieldtype": "Int",
+   "label": "Daily Target",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_discovered",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Discovered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_qualified",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Qualified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_rejected",
+   "fieldtype": "Int",
+   "label": "Total Rejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_cost",
+   "fieldtype": "Currency",
+   "label": "AI Cost (USD)",
+   "options": "USD",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_tokens",
+   "fieldtype": "Int",
+   "label": "AI Tokens",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_80",
    "fieldtype": "Section Break",
-   "idx": 5
+   "label": "Summaries"
+  },
+  {
+   "fieldname": "region_summary",
+   "fieldtype": "Long Text",
+   "label": "Region Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "industry_summary",
+   "fieldtype": "Long Text",
+   "label": "Industry Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erp_summary",
+   "fieldtype": "Long Text",
+   "label": "ERP Opportunity Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "top_prospects",
+   "fieldtype": "Long Text",
+   "label": "Top Prospects",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent_performance",
+   "fieldtype": "Long Text",
+   "label": "Agent Performance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "draft_summary",
+   "fieldtype": "Long Text",
+   "label": "Draft Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_actions",
+   "fieldtype": "Long Text",
+   "label": "Pending Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommended_actions",
+   "fieldtype": "Long Text",
+   "label": "Recommended Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shortfall_note",
+   "fieldtype": "Small Text",
+   "label": "Shortfall Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_81",
+   "fieldtype": "Section Break",
+   "label": "Report"
   },
   {
    "fieldname": "content",
    "fieldtype": "Text Editor",
-   "label": "Brief",
-   "idx": 6
+   "label": "Report Content"
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Daily Brief",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "HQ Approver",
    "read": 1,
    "report": 1,
-   "print": 1
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "track_changes": 1,
- "autoname": "BRIEF-.#####",
- "naming_rule": "Expression (old style)",
- "title_field": "headline"
+ "states": []
 }

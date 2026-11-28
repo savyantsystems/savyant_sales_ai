@@ -1,127 +1,168 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "autoincrement",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "run",
   "task",
   "agent",
-  "cb1",
   "step_type",
   "tool_name",
+  "cb_38",
+  "seq",
+  "duration_ms",
   "tokens_in",
   "tokens_out",
-  "sec_c",
-  "content"
+  "sb_39",
+  "content",
+  "input_snapshot",
+  "output_snapshot",
+  "error_details"
  ],
  "fields": [
   {
    "fieldname": "run",
    "fieldtype": "Link",
-   "label": "Run",
-   "options": "HQ Run",
+   "in_list_view": 1,
    "in_standard_filter": 1,
-   "search_index": 1,
-   "idx": 1
+   "label": "Run",
+   "options": "HQ Run"
   },
   {
    "fieldname": "task",
    "fieldtype": "Link",
    "label": "Task",
-   "options": "HQ Agent Task",
-   "search_index": 1,
-   "idx": 2
+   "options": "HQ Agent Task"
   },
   {
    "fieldname": "agent",
    "fieldtype": "Link",
-   "label": "Agent",
-   "options": "HQ Agent",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 3
-  },
-  {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 4
+   "label": "Agent",
+   "options": "HQ Agent"
   },
   {
    "fieldname": "step_type",
    "fieldtype": "Select",
-   "label": "Step",
-   "options": "Info\nLLM\nTool Call\nTool Result\nError",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 5
+   "label": "Event Type",
+   "options": "Info\nMilestone\nLLM\nTool Call\nTool Result\nError\nBudget"
   },
   {
    "fieldname": "tool_name",
    "fieldtype": "Data",
-   "label": "Tool",
-   "in_list_view": 1,
-   "idx": 6
+   "label": "Tool Name"
+  },
+  {
+   "fieldname": "cb_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seq",
+   "fieldtype": "Int",
+   "label": "Execution Sequence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duration_ms",
+   "fieldtype": "Int",
+   "label": "Duration (ms)"
   },
   {
    "fieldname": "tokens_in",
    "fieldtype": "Int",
-   "label": "Input Tokens",
-   "idx": 7
+   "label": "Tokens In"
   },
   {
    "fieldname": "tokens_out",
    "fieldtype": "Int",
-   "label": "Output Tokens",
-   "idx": 8
+   "label": "Tokens Out"
   },
   {
-   "fieldname": "sec_c",
+   "fieldname": "sb_39",
    "fieldtype": "Section Break",
-   "idx": 9
+   "label": ""
   },
   {
    "fieldname": "content",
    "fieldtype": "Long Text",
-   "label": "Content",
-   "idx": 10
+   "label": "Event Message"
+  },
+  {
+   "fieldname": "input_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Input Snapshot"
+  },
+  {
+   "fieldname": "output_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Output Snapshot"
+  },
+  {
+   "fieldname": "error_details",
+   "fieldtype": "Long Text",
+   "label": "Error Details"
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Agent Log",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "HQ Approver",
    "read": 1,
    "report": 1,
-   "print": 1
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "track_changes": 0,
- "autoname": "autoincrement",
- "naming_rule": "Autoincrement"
+ "states": []
 }

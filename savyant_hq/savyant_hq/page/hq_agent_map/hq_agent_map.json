@@ -4,7 +4,7 @@
  "docstatus": 0,
  "doctype": "Page",
  "idx": 0,
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 23:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "hq-agent-map",
@@ -15,12 +15,21 @@
    "role": "System Manager"
   },
   {
+   "role": "HQ Administrator"
+  },
+  {
    "role": "HQ Approver"
+  },
+  {
+   "role": "HQ Sales User"
+  },
+  {
+   "role": "HQ Viewer"
   }
  ],
  "script": null,
  "standard": "Yes",
  "style": null,
  "system_page": 0,
- "title": "HQ Agent Map"
+ "title": "AI Agent Map"
 }

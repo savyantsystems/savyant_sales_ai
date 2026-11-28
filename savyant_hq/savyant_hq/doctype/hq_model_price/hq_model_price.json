@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "model",
+  "input_per_mtok",
+  "output_per_mtok",
+  "cache_read_per_mtok"
+ ],
+ "fields": [
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model",
+   "reqd": 1
+  },
+  {
+   "fieldname": "input_per_mtok",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Input $ / 1M tokens",
+   "reqd": 1
+  },
+  {
+   "fieldname": "output_per_mtok",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Output $ / 1M tokens",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cache_read_per_mtok",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cache read $ / 1M tokens"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Model Price",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

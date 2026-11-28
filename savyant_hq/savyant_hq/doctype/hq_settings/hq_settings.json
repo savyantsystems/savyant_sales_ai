@@ -1,428 +1,664 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
-  "sec_run",
-  "run_enabled",
+  "tab_1",
   "dry_run",
-  "cb_run",
+  "simulation_mode",
+  "run_enabled",
   "run_at",
   "run_on_weekends",
-  "sec_claude",
+  "cb_2",
+  "daily_lead_target",
+  "leads_per_run",
+  "batch_size",
+  "test_batch_limit",
+  "duplicate_check",
+  "two_source_required",
+  "auto_send_disabled",
+  "tab_3",
+  "ai_provider",
+  "gemini_api_key",
+  "gemini_advanced_model",
+  "gemini_model",
+  "gemini_fast_model",
   "anthropic_api_key",
+  "advanced_model",
   "default_model",
   "fast_model",
+  "enable_refusal_fallback",
+  "cb_4",
   "max_tokens",
   "max_iterations",
-  "cb_claude",
-  "enable_web_search",
-  "web_search_max_uses",
+  "retry_limit",
+  "sb_5",
   "daily_budget_usd",
+  "price_web_search_per_1k",
+  "cb_6",
   "price_input_per_mtok",
   "price_output_per_mtok",
-  "price_web_search_per_1k",
-  "sec_company",
-  "sender_company",
-  "sender_name",
-  "sender_title",
-  "meeting_link",
-  "cb_company",
-  "company_pitch",
-  "meeting_availability",
-  "sec_icp",
-  "icp_description",
-  "sec_regions",
+  "sb_7",
+  "model_prices",
+  "tab_8",
+  "search_provider",
+  "search_api_key",
+  "web_search_max_uses",
+  "respect_robots_txt",
+  "cb_9",
+  "companies_house_api_key",
+  "opencorporates_api_token",
+  "uk_sic_codes",
+  "tab_10",
   "region_india",
   "region_uk",
   "region_europe",
   "region_uae",
-  "cb_regions",
-  "leads_per_run",
-  "batch_size",
+  "cb_11",
+  "max_employee_count",
+  "target_industries",
+  "sb_12",
+  "icp_description",
+  "sb_13",
+  "w_buying_intent",
+  "w_icp_fit",
+  "w_migration",
+  "w_size_growth",
+  "cb_14",
+  "w_decision_maker",
+  "w_signal_strength",
+  "w_evidence",
+  "sb_15",
   "min_fit_score",
-  "sec_sources",
-  "companies_house_api_key",
-  "uk_sic_codes",
-  "cb_sources",
-  "opencorporates_api_token",
-  "sec_outreach",
+  "hot_threshold",
+  "cb_16",
+  "warm_threshold",
+  "low_threshold",
+  "tab_17",
+  "sender_company",
+  "sender_name",
+  "sender_title",
+  "outreach_tone",
+  "company_pitch",
+  "cb_18",
+  "review_threshold",
+  "max_revisions",
   "email_account",
+  "outreach_footer",
+  "sb_19",
   "followup_after_days",
   "max_followups",
-  "cb_outreach",
-  "outreach_footer",
-  "sec_brief",
+  "cb_20",
+  "meeting_availability",
+  "meeting_link",
+  "tab_21",
   "brief_email_enabled",
   "brief_recipients"
  ],
  "fields": [
   {
-   "fieldname": "sec_run",
-   "fieldtype": "Section Break",
-   "label": "Run",
-   "idx": 1
+   "fieldname": "tab_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "default": "1",
+   "description": "ON: agents research, qualify, score, draft, review and report, but no email can be sent. OFF still needs a person to approve and send every message.",
+   "fieldname": "dry_run",
+   "fieldtype": "Check",
+   "label": "Dry Run"
+  },
+  {
+   "description": "Runs the whole pipeline with clearly labelled sample data ([SIM] companies, .example websites and emails) instead of calling Claude. Costs nothing. Turn off for real research.",
+   "fieldname": "simulation_mode",
+   "fieldtype": "Check",
+   "label": "Simulation Mode (no API credit)"
   },
   {
    "fieldname": "run_enabled",
    "fieldtype": "Check",
-   "label": "Enable Daily Run",
-   "default": "0",
-   "description": "Run the full agent pipeline every day at the time below.",
-   "idx": 2
+   "label": "Enable Daily Run"
   },
   {
-   "fieldname": "dry_run",
-   "fieldtype": "Check",
-   "label": "Dry Run (never send emails)",
-   "default": "1",
-   "description": "Approved emails are NOT sent while this is on. Turn off only after you trust the drafts.",
-   "idx": 3
-  },
-  {
-   "fieldname": "cb_run",
-   "fieldtype": "Column Break",
-   "idx": 4
-  },
-  {
+   "default": "07:00:00",
+   "description": "Site time zone",
    "fieldname": "run_at",
    "fieldtype": "Time",
-   "label": "Daily Run Time",
-   "default": "07:00:00",
-   "description": "Uses the site's System Settings time zone.",
-   "idx": 5
+   "label": "Daily Run Time"
   },
   {
    "fieldname": "run_on_weekends",
    "fieldtype": "Check",
-   "label": "Run on Weekends",
-   "default": "0",
-   "idx": 6
+   "label": "Run on Weekends"
   },
   {
-   "fieldname": "sec_claude",
-   "fieldtype": "Section Break",
-   "label": "Claude API",
-   "idx": 7
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
   },
   {
-   "fieldname": "anthropic_api_key",
-   "fieldtype": "Password",
-   "label": "Anthropic API Key",
-   "length": 255,
-   "idx": 8
-  },
-  {
-   "fieldname": "default_model",
-   "fieldtype": "Data",
-   "label": "Default Model",
-   "default": "claude-sonnet-5-5",
-   "idx": 9
-  },
-  {
-   "fieldname": "fast_model",
-   "fieldtype": "Data",
-   "label": "Fast Model",
-   "default": "claude-haiku-5-5",
-   "description": "Used by agents whose Model Tier is Fast (scoring, classification, brief).",
-   "idx": 10
-  },
-  {
-   "fieldname": "max_tokens",
-   "fieldtype": "Int",
-   "label": "Max Output Tokens per Call",
-   "default": "4096",
-   "idx": 11
-  },
-  {
-   "fieldname": "max_iterations",
-   "fieldtype": "Int",
-   "label": "Max Tool Iterations per Task",
-   "default": "14",
-   "idx": 12
-  },
-  {
-   "fieldname": "cb_claude",
-   "fieldtype": "Column Break",
-   "idx": 13
-  },
-  {
-   "fieldname": "enable_web_search",
-   "fieldtype": "Check",
-   "label": "Enable Claude Web Search Tool",
-   "default": "1",
-   "idx": 14
-  },
-  {
-   "fieldname": "web_search_max_uses",
-   "fieldtype": "Int",
-   "label": "Web Searches per Call (max)",
-   "default": "5",
-   "idx": 15
-  },
-  {
-   "fieldname": "daily_budget_usd",
-   "fieldtype": "Float",
-   "label": "Daily Budget (USD)",
    "default": "10",
-   "description": "Pipeline stops starting new LLM work once today's estimated spend reaches this.",
-   "idx": 16
+   "fieldname": "daily_lead_target",
+   "fieldtype": "Int",
+   "label": "Daily Qualified Lead Target"
   },
   {
-   "fieldname": "price_input_per_mtok",
-   "fieldtype": "Float",
-   "label": "Price: Input per 1M tokens (USD)",
-   "default": "3",
-   "idx": 17
-  },
-  {
-   "fieldname": "price_output_per_mtok",
-   "fieldtype": "Float",
-   "label": "Price: Output per 1M tokens (USD)",
-   "default": "15",
-   "idx": 18
-  },
-  {
-   "fieldname": "price_web_search_per_1k",
-   "fieldtype": "Float",
-   "label": "Price: Web Search per 1k (USD)",
-   "default": "10",
-   "idx": 19
-  },
-  {
-   "fieldname": "sec_company",
-   "fieldtype": "Section Break",
-   "label": "Your Company & ICP",
-   "idx": 20
-  },
-  {
-   "fieldname": "sender_company",
-   "fieldtype": "Data",
-   "label": "Company Name",
-   "default": "Savyant Systems",
-   "idx": 21
-  },
-  {
-   "fieldname": "sender_name",
-   "fieldtype": "Data",
-   "label": "Sender Name",
-   "idx": 22
-  },
-  {
-   "fieldname": "sender_title",
-   "fieldtype": "Data",
-   "label": "Sender Title",
-   "idx": 23
-  },
-  {
-   "fieldname": "meeting_link",
-   "fieldtype": "Data",
-   "label": "Meeting Booking Link",
-   "options": "URL",
-   "idx": 24
-  },
-  {
-   "fieldname": "cb_company",
-   "fieldtype": "Column Break",
-   "idx": 25
-  },
-  {
-   "fieldname": "company_pitch",
-   "fieldtype": "Small Text",
-   "label": "What We Sell (1-3 lines)",
-   "idx": 26
-  },
-  {
-   "fieldname": "meeting_availability",
-   "fieldtype": "Small Text",
-   "label": "Meeting Availability",
-   "description": "e.g. Mon-Fri 11:00-18:00 IST",
-   "idx": 27
-  },
-  {
-   "fieldname": "sec_icp",
-   "fieldtype": "Section Break",
-   "label": "Ideal Customer Profile",
-   "idx": 28
-  },
-  {
-   "fieldname": "icp_description",
-   "fieldtype": "Long Text",
-   "label": "ICP Description",
-   "idx": 29
-  },
-  {
-   "fieldname": "sec_regions",
-   "fieldtype": "Section Break",
-   "label": "Regions & Volume",
-   "idx": 30
-  },
-  {
-   "fieldname": "region_india",
-   "fieldtype": "Check",
-   "label": "India",
-   "default": "1",
-   "idx": 31
-  },
-  {
-   "fieldname": "region_uk",
-   "fieldtype": "Check",
-   "label": "UK",
-   "default": "1",
-   "idx": 32
-  },
-  {
-   "fieldname": "region_europe",
-   "fieldtype": "Check",
-   "label": "Europe",
-   "default": "1",
-   "idx": 33
-  },
-  {
-   "fieldname": "region_uae",
-   "fieldtype": "Check",
-   "label": "UAE / Dubai",
-   "default": "1",
-   "idx": 34
-  },
-  {
-   "fieldname": "cb_regions",
-   "fieldtype": "Column Break",
-   "idx": 35
-  },
-  {
+   "default": "12",
+   "description": "Agent 1 may discover more candidates than the target, because some fail qualification",
    "fieldname": "leads_per_run",
    "fieldtype": "Int",
-   "label": "New Companies per Run (all regions)",
-   "default": "20",
-   "idx": 36
+   "label": "Max Candidates per Region per Run"
   },
   {
+   "default": "25",
    "fieldname": "batch_size",
    "fieldtype": "Int",
-   "label": "Max Prospects per Stage per Run",
-   "default": "15",
-   "idx": 37
+   "label": "Max Items per Stage per Run"
   },
   {
-   "fieldname": "min_fit_score",
+   "description": "Optional. When set, every stage handles at most this many items (useful for a first test run)",
+   "fieldname": "test_batch_limit",
    "fieldtype": "Int",
-   "label": "Minimum Fit Score for Outreach",
-   "default": "60",
-   "idx": 38
+   "label": "Test Batch Limit"
   },
   {
-   "fieldname": "sec_sources",
+   "default": "1",
+   "description": "Always on",
+   "fieldname": "duplicate_check",
+   "fieldtype": "Check",
+   "label": "Duplicate Check",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "description": "Always required: two independent domains",
+   "fieldname": "two_source_required",
+   "fieldtype": "Check",
+   "label": "Two-Source Verification",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "description": "Always disabled: only a person can send",
+   "fieldname": "auto_send_disabled",
+   "fieldtype": "Check",
+   "label": "Automatic Email Sending Disabled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_3",
+   "fieldtype": "Tab Break",
+   "label": "AI Provider"
+  },
+  {
+   "default": "Anthropic Claude",
+   "description": "Which AI service the agents use. Simulation Mode (General tab) overrides both.",
+   "fieldname": "ai_provider",
+   "fieldtype": "Select",
+   "label": "AI Provider",
+   "options": "Anthropic Claude\nGoogle Gemini"
+  },
+  {
+   "depends_on": "eval:doc.ai_provider==\"Google Gemini\"",
+   "description": "From Google AI Studio (aistudio.google.com). Stored encrypted.",
+   "fieldname": "gemini_api_key",
+   "fieldtype": "Password",
+   "label": "Gemini API Key"
+  },
+  {
+   "default": "gemini-3.8-flash",
+   "depends_on": "eval:doc.ai_provider==\"Google Gemini\"",
+   "fieldname": "gemini_advanced_model",
+   "fieldtype": "Data",
+   "label": "Gemini Advanced Model"
+  },
+  {
+   "default": "gemini-3.8-flash",
+   "depends_on": "eval:doc.ai_provider==\"Google Gemini\"",
+   "fieldname": "gemini_model",
+   "fieldtype": "Data",
+   "label": "Gemini Default Model"
+  },
+  {
+   "default": "gemini-flash-lite-latest",
+   "depends_on": "eval:doc.ai_provider==\"Google Gemini\"",
+   "description": "Use Test AI Connection to see which models your key can use.",
+   "fieldname": "gemini_fast_model",
+   "fieldtype": "Data",
+   "label": "Gemini Fast Model"
+  },
+  {
+   "depends_on": "eval:doc.ai_provider!=\"Google Gemini\"",
+   "description": "Stored encrypted. Never sent to the browser or written to logs.",
+   "fieldname": "anthropic_api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API Key"
+  },
+  {
+   "default": "claude-opus-5-5",
+   "depends_on": "eval:doc.ai_provider!=\"Google Gemini\"",
+   "description": "Agents with model tier Advanced (VP of Sales, Senior Reviewer)",
+   "fieldname": "advanced_model",
+   "fieldtype": "Data",
+   "label": "Advanced Model"
+  },
+  {
+   "default": "claude-sonnet-5-5",
+   "depends_on": "eval:doc.ai_provider!=\"Google Gemini\"",
+   "fieldname": "default_model",
+   "fieldtype": "Data",
+   "label": "Default Model"
+  },
+  {
+   "default": "claude-haiku-5-5",
+   "depends_on": "eval:doc.ai_provider!=\"Google Gemini\"",
+   "description": "Classification and structured extraction",
+   "fieldname": "fast_model",
+   "fieldtype": "Data",
+   "label": "Fast Model"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.ai_provider!=\"Google Gemini\"",
+   "description": "If a model declines a request, the API retries on a fallback model in the same call",
+   "fieldname": "enable_refusal_fallback",
+   "fieldtype": "Check",
+   "label": "Use Server-side Refusal Fallback"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "16000",
+   "fieldname": "max_tokens",
+   "fieldtype": "Int",
+   "label": "Default Max Output Tokens"
+  },
+  {
+   "default": "16",
+   "fieldname": "max_iterations",
+   "fieldtype": "Int",
+   "label": "Max Tool Iterations per Task"
+  },
+  {
+   "default": "2",
+   "description": "Retries for transient API errors. Retries never bypass the budget.",
+   "fieldname": "retry_limit",
+   "fieldtype": "Int",
+   "label": "Default Retry Limit"
+  },
+  {
+   "fieldname": "sb_5",
    "fieldtype": "Section Break",
-   "label": "Data Sources",
-   "idx": 39
+   "label": "Budget & Pricing"
   },
   {
+   "default": "10",
+   "fieldname": "daily_budget_usd",
+   "fieldtype": "Float",
+   "label": "Daily AI Budget (USD)"
+  },
+  {
+   "default": "10",
+   "fieldname": "price_web_search_per_1k",
+   "fieldtype": "Float",
+   "label": "Web Search $ / 1000 searches"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "4",
+   "description": "Used when a model is not listed in the price table",
+   "fieldname": "price_input_per_mtok",
+   "fieldtype": "Float",
+   "label": "Fallback Input $ / 1M tokens"
+  },
+  {
+   "default": "20",
+   "fieldname": "price_output_per_mtok",
+   "fieldtype": "Float",
+   "label": "Fallback Output $ / 1M tokens"
+  },
+  {
+   "fieldname": "sb_7",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "model_prices",
+   "fieldtype": "Table",
+   "label": "Model Prices",
+   "options": "HQ Model Price"
+  },
+  {
+   "fieldname": "tab_8",
+   "fieldtype": "Tab Break",
+   "label": "Research Sources"
+  },
+  {
+   "default": "Claude Web Search",
+   "description": "With Gemini, 'Claude Web Search' automatically uses Google Search grounding instead.",
+   "fieldname": "search_provider",
+   "fieldtype": "Select",
+   "label": "Web Search Provider",
+   "options": "Claude Web Search\nGoogle Search (Gemini)\nBrave Search\nSerpAPI\nDisabled"
+  },
+  {
+   "depends_on": "eval:['Brave Search','SerpAPI'].includes(doc.search_provider)",
+   "fieldname": "search_api_key",
+   "fieldtype": "Password",
+   "label": "Search Provider API Key"
+  },
+  {
+   "default": "8",
+   "fieldname": "web_search_max_uses",
+   "fieldtype": "Int",
+   "label": "Max Web Searches per Task"
+  },
+  {
+   "default": "1",
+   "fieldname": "respect_robots_txt",
+   "fieldtype": "Check",
+   "label": "Respect robots.txt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "UK registry (free key)",
    "fieldname": "companies_house_api_key",
    "fieldtype": "Password",
-   "label": "Companies House API Key (UK)",
-   "length": 255,
-   "idx": 40
+   "label": "Companies House API Key"
+  },
+  {
+   "description": "India / Europe / UAE registries",
+   "fieldname": "opencorporates_api_token",
+   "fieldtype": "Password",
+   "label": "OpenCorporates API Token"
   },
   {
    "fieldname": "uk_sic_codes",
    "fieldtype": "Data",
-   "label": "UK SIC Codes to Target",
-   "default": "25110,25620,28290,46690,46900",
-   "idx": 41
+   "label": "UK SIC Codes for Discovery"
   },
   {
-   "fieldname": "cb_sources",
-   "fieldtype": "Column Break",
-   "idx": 42
+   "fieldname": "tab_10",
+   "fieldtype": "Tab Break",
+   "label": "ICP & Scoring"
   },
   {
-   "fieldname": "opencorporates_api_token",
-   "fieldtype": "Password",
-   "label": "OpenCorporates API Token (India / Europe / UAE)",
-   "length": 255,
-   "idx": 43
+   "default": "1",
+   "fieldname": "region_india",
+   "fieldtype": "Check",
+   "label": "India"
   },
   {
-   "fieldname": "sec_outreach",
+   "default": "1",
+   "fieldname": "region_uk",
+   "fieldtype": "Check",
+   "label": "United Kingdom"
+  },
+  {
+   "default": "1",
+   "fieldname": "region_europe",
+   "fieldtype": "Check",
+   "label": "Europe"
+  },
+  {
+   "default": "1",
+   "fieldname": "region_uae",
+   "fieldtype": "Check",
+   "label": "UAE (incl. Dubai)"
+  },
+  {
+   "fieldname": "cb_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "100",
+   "fieldname": "max_employee_count",
+   "fieldtype": "Int",
+   "label": "Maximum Employee Count"
+  },
+  {
+   "fieldname": "target_industries",
+   "fieldtype": "Small Text",
+   "label": "Target Industries"
+  },
+  {
+   "fieldname": "sb_12",
    "fieldtype": "Section Break",
-   "label": "Outreach",
-   "idx": 44
+   "label": ""
+  },
+  {
+   "fieldname": "icp_description",
+   "fieldtype": "Long Text",
+   "label": "ICP Description"
+  },
+  {
+   "fieldname": "sb_13",
+   "fieldtype": "Section Break",
+   "label": "Lead Score Weights (must total 100)"
+  },
+  {
+   "default": "25",
+   "fieldname": "w_buying_intent",
+   "fieldtype": "Int",
+   "label": "Actual ERP Buying Intent"
+  },
+  {
+   "default": "20",
+   "fieldname": "w_icp_fit",
+   "fieldtype": "Int",
+   "label": "Business & ICP Fit"
+  },
+  {
+   "default": "15",
+   "fieldname": "w_migration",
+   "fieldtype": "Int",
+   "label": "ERP Migration Opportunity"
+  },
+  {
+   "default": "10",
+   "fieldname": "w_size_growth",
+   "fieldtype": "Int",
+   "label": "Company Size & Growth"
+  },
+  {
+   "fieldname": "cb_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "fieldname": "w_decision_maker",
+   "fieldtype": "Int",
+   "label": "Decision-Maker Availability"
+  },
+  {
+   "default": "10",
+   "fieldname": "w_signal_strength",
+   "fieldtype": "Int",
+   "label": "Buying Signal Strength"
+  },
+  {
+   "default": "10",
+   "fieldname": "w_evidence",
+   "fieldtype": "Int",
+   "label": "Data & Evidence Quality"
+  },
+  {
+   "fieldname": "sb_15",
+   "fieldtype": "Section Break",
+   "label": "Priority Bands"
+  },
+  {
+   "default": "60",
+   "fieldname": "min_fit_score",
+   "fieldtype": "Int",
+   "label": "Minimum Lead Score for Outreach"
+  },
+  {
+   "default": "80",
+   "fieldname": "hot_threshold",
+   "fieldtype": "Int",
+   "label": "HOT from"
+  },
+  {
+   "fieldname": "cb_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "warm_threshold",
+   "fieldtype": "Int",
+   "label": "WARM from"
+  },
+  {
+   "default": "40",
+   "fieldname": "low_threshold",
+   "fieldtype": "Int",
+   "label": "LOW PRIORITY from"
+  },
+  {
+   "fieldname": "tab_17",
+   "fieldtype": "Tab Break",
+   "label": "Outreach & Review"
+  },
+  {
+   "default": "Savyant Systems",
+   "fieldname": "sender_company",
+   "fieldtype": "Data",
+   "label": "Sender Company"
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender Name"
+  },
+  {
+   "fieldname": "sender_title",
+   "fieldtype": "Data",
+   "label": "Sender Title"
+  },
+  {
+   "default": "Consultative",
+   "fieldname": "outreach_tone",
+   "fieldtype": "Select",
+   "label": "Outreach Tone",
+   "options": "Consultative\nFormal\nFriendly professional"
+  },
+  {
+   "fieldname": "company_pitch",
+   "fieldtype": "Small Text",
+   "label": "Company Pitch"
+  },
+  {
+   "fieldname": "cb_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "75",
+   "fieldname": "review_threshold",
+   "fieldtype": "Int",
+   "label": "Agent 4 Approval Threshold"
+  },
+  {
+   "default": "2",
+   "fieldname": "max_revisions",
+   "fieldtype": "Int",
+   "label": "Max Revisions per Draft"
   },
   {
    "fieldname": "email_account",
    "fieldtype": "Link",
    "label": "Outgoing Email Account",
-   "options": "Email Account",
-   "idx": 45
-  },
-  {
-   "fieldname": "followup_after_days",
-   "fieldtype": "Int",
-   "label": "Follow-up After (days)",
-   "default": "4",
-   "idx": 46
-  },
-  {
-   "fieldname": "max_followups",
-   "fieldtype": "Int",
-   "label": "Max Follow-ups",
-   "default": "2",
-   "idx": 47
-  },
-  {
-   "fieldname": "cb_outreach",
-   "fieldtype": "Column Break",
-   "idx": 48
+   "options": "Email Account"
   },
   {
    "fieldname": "outreach_footer",
    "fieldtype": "Small Text",
-   "label": "Email Footer",
-   "default": "If you'd rather not hear from us, just reply \"unsubscribe\" and we won't contact you again.",
-   "idx": 49
+   "label": "Outreach Footer"
   },
   {
-   "fieldname": "sec_brief",
+   "fieldname": "sb_19",
    "fieldtype": "Section Break",
-   "label": "Morning Brief",
-   "idx": 50
+   "label": "Follow-ups & Meetings"
   },
   {
+   "default": "4",
+   "fieldname": "followup_after_days",
+   "fieldtype": "Int",
+   "label": "Followup After Days"
+  },
+  {
+   "default": "2",
+   "fieldname": "max_followups",
+   "fieldtype": "Int",
+   "label": "Max Followups"
+  },
+  {
+   "fieldname": "cb_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meeting_availability",
+   "fieldtype": "Small Text",
+   "label": "Meeting Availability"
+  },
+  {
+   "fieldname": "meeting_link",
+   "fieldtype": "Data",
+   "label": "Meeting Link"
+  },
+  {
+   "fieldname": "tab_21",
+   "fieldtype": "Tab Break",
+   "label": "Morning Brief"
+  },
+  {
+   "default": "1",
    "fieldname": "brief_email_enabled",
    "fieldtype": "Check",
-   "label": "Email the Morning Brief",
-   "default": "1",
-   "idx": 51
+   "label": "Email the Morning Brief"
   },
   {
+   "description": "Comma separated internal email addresses",
    "fieldname": "brief_recipients",
    "fieldtype": "Small Text",
-   "label": "Brief Recipients (comma separated)",
-   "idx": 52
+   "label": "Brief Recipients"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-27 01:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Settings",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
-   "print": 1,
    "email": 1,
-   "share": 1
+   "print": 1,
+   "read": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
   }
  ],
  "sort_field": "creation",

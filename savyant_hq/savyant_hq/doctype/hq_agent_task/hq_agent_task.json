@@ -1,25 +1,33 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "TASK-.######",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "agent",
-  "run",
-  "prospect",
-  "reply",
-  "cb1",
+  "task_type",
   "status",
+  "run",
+  "cb_33",
+  "prospect",
+  "outreach_draft",
+  "reply",
   "model",
+  "sb_34",
   "started_on",
   "ended_on",
+  "duration_sec",
+  "retry_count",
+  "cb_35",
   "tokens_in",
   "tokens_out",
   "web_searches",
   "est_cost",
-  "sec_io",
+  "sb_36",
+  "rework_reason",
+  "requested_by",
+  "sb_37",
   "input",
   "output",
   "error"
@@ -28,165 +36,216 @@
   {
    "fieldname": "agent",
    "fieldtype": "Link",
-   "label": "Agent",
-   "options": "HQ Agent",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "read_only": 1,
-   "idx": 1
+   "label": "Agent",
+   "options": "HQ Agent"
+  },
+  {
+   "fieldname": "task_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Task Type",
+   "options": "Discovery\nQualification\nScoring\nDraft Revision\nReview\nMonitoring\nRework\nCRM Sync\nFollow-up\nReply Classification\nMeeting Reply\nOther"
+  },
+  {
+   "description": "Blocked = could not start because of a setup problem (API key, access, model), not an agent failure",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Queued\nRunning\nWaiting\nCompleted\nFailed\nBlocked\nSkipped"
   },
   {
    "fieldname": "run",
    "fieldtype": "Link",
-   "label": "Run",
-   "options": "HQ Run",
    "in_standard_filter": 1,
-   "read_only": 1,
-   "idx": 2
+   "label": "Run",
+   "options": "HQ Run"
+  },
+  {
+   "fieldname": "cb_33",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "prospect",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Prospect",
-   "options": "HQ Prospect",
-   "in_list_view": 1,
-   "read_only": 1,
-   "idx": 3
+   "options": "HQ Prospect"
+  },
+  {
+   "fieldname": "outreach_draft",
+   "fieldtype": "Link",
+   "label": "Outreach Draft",
+   "options": "HQ Outreach Draft"
   },
   {
    "fieldname": "reply",
    "fieldtype": "Link",
    "label": "Reply",
-   "options": "HQ Reply",
-   "read_only": 1,
-   "idx": 4
-  },
-  {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 5
-  },
-  {
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "Queued\nRunning\nCompleted\nFailed\nSkipped",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "read_only": 1,
-   "idx": 6
+   "options": "HQ Reply"
   },
   {
    "fieldname": "model",
    "fieldtype": "Data",
    "label": "Model",
-   "read_only": 1,
-   "idx": 7
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_34",
+   "fieldtype": "Section Break",
+   "label": "Execution"
   },
   {
    "fieldname": "started_on",
    "fieldtype": "Datetime",
    "label": "Started On",
-   "read_only": 1,
-   "idx": 8
+   "read_only": 1
   },
   {
    "fieldname": "ended_on",
    "fieldtype": "Datetime",
    "label": "Ended On",
-   "read_only": 1,
-   "idx": 9
+   "read_only": 1
+  },
+  {
+   "fieldname": "duration_sec",
+   "fieldtype": "Float",
+   "label": "Duration (s)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retry_count",
+   "fieldtype": "Int",
+   "label": "Retry Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_35",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "tokens_in",
    "fieldtype": "Int",
-   "label": "Input Tokens",
-   "read_only": 1,
-   "idx": 10
+   "label": "Tokens In",
+   "read_only": 1
   },
   {
    "fieldname": "tokens_out",
    "fieldtype": "Int",
-   "label": "Output Tokens",
-   "read_only": 1,
-   "idx": 11
+   "label": "Tokens Out",
+   "read_only": 1
   },
   {
    "fieldname": "web_searches",
    "fieldtype": "Int",
    "label": "Web Searches",
-   "read_only": 1,
-   "idx": 12
+   "read_only": 1
   },
   {
    "fieldname": "est_cost",
-   "fieldtype": "Float",
-   "label": "Est. Cost (USD)",
-   "read_only": 1,
-   "precision": "4",
-   "idx": 13
+   "fieldtype": "Currency",
+   "label": "API Cost (USD)",
+   "options": "USD",
+   "read_only": 1
   },
   {
-   "fieldname": "sec_io",
+   "fieldname": "sb_36",
    "fieldtype": "Section Break",
-   "label": "Input / Output",
-   "idx": 14
+   "label": "Rework"
+  },
+  {
+   "description": "Set by the AI Sales Director when it asks an agent to redo work",
+   "fieldname": "rework_reason",
+   "fieldtype": "Small Text",
+   "label": "Rework Reason"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "HQ Agent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_37",
+   "fieldtype": "Section Break",
+   "label": "Data"
   },
   {
    "fieldname": "input",
    "fieldtype": "Long Text",
-   "label": "Input",
-   "read_only": 1,
-   "idx": 15
+   "label": "Input Data"
   },
   {
    "fieldname": "output",
    "fieldtype": "Long Text",
-   "label": "Output",
-   "read_only": 1,
-   "idx": 16
+   "label": "Output Data"
   },
   {
    "fieldname": "error",
    "fieldtype": "Long Text",
-   "label": "Error",
-   "read_only": 1,
-   "idx": 17
+   "label": "Error Message"
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-27 00:10:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Agent Task",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "HQ Approver",
    "read": 1,
    "report": 1,
-   "print": 1
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "track_changes": 1,
- "autoname": "TASK-.######",
- "naming_rule": "Expression (old style)"
+ "states": []
 }

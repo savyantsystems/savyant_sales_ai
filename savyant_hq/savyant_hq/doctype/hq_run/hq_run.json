@@ -1,149 +1,260 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "HQ-RUN-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "status",
   "trigger",
+  "run_date",
+  "regions",
+  "limit_per_stage",
+  "cb_27",
   "started_on",
   "ended_on",
-  "cb1",
+  "budget_stopped",
+  "sb_28",
+  "total_discovered",
+  "total_qualified",
+  "total_rejected",
+  "total_needs_info",
+  "cb_29",
+  "total_scored",
+  "total_drafts",
+  "total_reviews",
+  "total_approval_queue",
+  "sb_30",
   "tasks_completed",
   "tasks_failed",
   "tokens_in",
+  "cb_31",
   "tokens_out",
   "est_cost",
-  "sec_sum",
+  "sb_32",
   "summary"
  ],
  "fields": [
   {
+   "default": "Queued",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Queued\nRunning\nCompleted\nCompleted with Errors\nBudget Stopped\nFailed",
-   "default": "Queued",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "read_only": 1,
-   "idx": 1
+   "label": "Status",
+   "options": "Queued\nRunning\nCompleted\nCompleted with Errors\nBudget Stopped\nFailed\nSkipped"
   },
   {
    "fieldname": "trigger",
    "fieldtype": "Select",
-   "label": "Trigger",
-   "options": "Scheduled\nManual",
    "in_list_view": 1,
-   "read_only": 1,
-   "idx": 2
+   "label": "Trigger",
+   "options": "Scheduled\nManual\nTest\nSimulation"
+  },
+  {
+   "default": "Today",
+   "fieldname": "run_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Run Date"
+  },
+  {
+   "description": "Empty = all enabled regions",
+   "fieldname": "regions",
+   "fieldtype": "Small Text",
+   "label": "Regions"
+  },
+  {
+   "fieldname": "limit_per_stage",
+   "fieldtype": "Int",
+   "label": "Limit per Stage"
+  },
+  {
+   "fieldname": "cb_27",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "started_on",
    "fieldtype": "Datetime",
    "label": "Started On",
-   "read_only": 1,
-   "in_list_view": 1,
-   "idx": 3
+   "read_only": 1
   },
   {
    "fieldname": "ended_on",
    "fieldtype": "Datetime",
    "label": "Ended On",
-   "read_only": 1,
-   "idx": 4
+   "read_only": 1
   },
   {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 5
+   "fieldname": "budget_stopped",
+   "fieldtype": "Check",
+   "label": "Budget Stopped",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_28",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "total_discovered",
+   "fieldtype": "Int",
+   "label": "Companies Discovered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_qualified",
+   "fieldtype": "Int",
+   "label": "Qualified Leads",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_rejected",
+   "fieldtype": "Int",
+   "label": "Rejected Leads",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_needs_info",
+   "fieldtype": "Int",
+   "label": "Needs More Information",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_scored",
+   "fieldtype": "Int",
+   "label": "Scored",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_drafts",
+   "fieldtype": "Int",
+   "label": "Drafts Generated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_reviews",
+   "fieldtype": "Int",
+   "label": "Reviews",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_approval_queue",
+   "fieldtype": "Int",
+   "label": "Sent to Human Approval",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_30",
+   "fieldtype": "Section Break",
+   "label": "Usage"
   },
   {
    "fieldname": "tasks_completed",
    "fieldtype": "Int",
    "label": "Tasks Completed",
-   "read_only": 1,
-   "idx": 6
+   "read_only": 1
   },
   {
    "fieldname": "tasks_failed",
    "fieldtype": "Int",
    "label": "Tasks Failed",
-   "read_only": 1,
-   "idx": 7
+   "read_only": 1
   },
   {
    "fieldname": "tokens_in",
    "fieldtype": "Int",
-   "label": "Input Tokens",
-   "read_only": 1,
-   "idx": 8
+   "label": "Tokens In",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_31",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "tokens_out",
    "fieldtype": "Int",
-   "label": "Output Tokens",
-   "read_only": 1,
-   "idx": 9
+   "label": "Tokens Out",
+   "read_only": 1
   },
   {
    "fieldname": "est_cost",
-   "fieldtype": "Float",
-   "label": "Est. Cost (USD)",
-   "read_only": 1,
-   "in_list_view": 1,
-   "precision": "4",
-   "idx": 10
+   "fieldtype": "Currency",
+   "label": "Estimated API Cost (USD)",
+   "options": "USD",
+   "read_only": 1
   },
   {
-   "fieldname": "sec_sum",
+   "fieldname": "sb_32",
    "fieldtype": "Section Break",
-   "label": "Summary",
-   "idx": 11
+   "label": "Errors"
   },
   {
    "fieldname": "summary",
    "fieldtype": "Long Text",
-   "label": "Summary",
-   "read_only": 1,
-   "idx": 12
+   "label": "Error Summary",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 23:50:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Run",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "HQ Approver",
    "read": 1,
    "report": 1,
-   "print": 1
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "track_changes": 1,
- "autoname": "HQ-RUN-.#####",
- "naming_rule": "Expression (old style)"
+ "states": []
 }

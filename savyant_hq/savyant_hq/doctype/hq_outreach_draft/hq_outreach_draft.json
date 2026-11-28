@@ -1,201 +1,307 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "DRAFT-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "prospect",
+  "contact",
   "channel",
   "draft_type",
   "to_email",
-  "cb1",
+  "cb_65",
   "status",
-  "sequence_no",
-  "reply",
-  "created_by_agent",
-  "sec_msg",
+  "agent3_status",
+  "agent4_status",
+  "review_score",
+  "revision_count",
+  "sb_66",
   "subject",
   "body",
-  "sec_appr",
+  "linkedin_message",
+  "sb_67",
+  "personalization_reason",
+  "buying_signal_ref",
+  "recommended_cta",
+  "sources_used",
+  "sb_68",
   "approved_by",
   "approved_on",
-  "cb2",
   "sent_on",
-  "reject_reason"
+  "sent_by",
+  "cb_69",
+  "sent_method",
+  "reject_reason",
+  "human_feedback",
+  "sb_70",
+  "sequence_no",
+  "reply",
+  "created_by_agent"
  ],
  "fields": [
   {
    "fieldname": "prospect",
    "fieldtype": "Link",
-   "label": "Prospect",
-   "options": "HQ Prospect",
-   "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 1
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "reqd": 1
   },
   {
+   "fieldname": "contact",
+   "fieldtype": "Link",
+   "label": "Contact",
+   "options": "HQ Contact"
+  },
+  {
+   "default": "Email",
    "fieldname": "channel",
    "fieldtype": "Select",
    "label": "Channel",
-   "options": "Email\nLinkedIn",
-   "default": "Email",
-   "in_list_view": 1,
-   "idx": 2
+   "options": "Email\nLinkedIn"
   },
   {
    "fieldname": "draft_type",
    "fieldtype": "Select",
-   "label": "Type",
-   "options": "First Touch\nFollow-up 1\nFollow-up 2\nFollow-up 3\nReply",
-   "in_list_view": 1,
-   "idx": 3
+   "in_standard_filter": 1,
+   "label": "Email Type",
+   "options": "First Touch\nFollow-up 1\nFollow-up 2\nFollow-up 3\nReply"
   },
   {
    "fieldname": "to_email",
    "fieldtype": "Data",
-   "label": "To",
-   "options": "Email",
-   "idx": 4
+   "label": "To Email",
+   "options": "Email"
   },
   {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 5
+   "fieldname": "cb_65",
+   "fieldtype": "Column Break"
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Draft\nPending Approval\nApproved\nSent\nRejected",
-   "default": "Pending Approval",
-   "read_only": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 6
+   "label": "Human Approval Status",
+   "options": "Draft\nPending Approval\nApproved\nSent\nRejected"
   },
   {
-   "fieldname": "sequence_no",
+   "default": "Generated",
+   "fieldname": "agent3_status",
+   "fieldtype": "Select",
+   "label": "Agent 3 Status",
+   "options": "Generated\nRevised\nRevision Requested",
+   "read_only": 1
+  },
+  {
+   "default": "Pending Review",
+   "fieldname": "agent4_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agent 4 Status",
+   "options": "Pending Review\nApproved\nRevision Required\nRejected\nManual Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_score",
    "fieldtype": "Int",
-   "label": "Sequence No",
-   "read_only": 1,
-   "idx": 7
+   "in_list_view": 1,
+   "label": "Review Score",
+   "read_only": 1
   },
   {
-   "fieldname": "reply",
-   "fieldtype": "Link",
-   "label": "In Response To",
-   "options": "HQ Reply",
-   "read_only": 1,
-   "idx": 8
+   "fieldname": "revision_count",
+   "fieldtype": "Int",
+   "label": "Revision Count",
+   "read_only": 1
   },
   {
-   "fieldname": "created_by_agent",
-   "fieldtype": "Link",
-   "label": "Created By Agent",
-   "options": "HQ Agent",
-   "read_only": 1,
-   "idx": 9
-  },
-  {
-   "fieldname": "sec_msg",
+   "fieldname": "sb_66",
    "fieldtype": "Section Break",
-   "label": "Message",
-   "idx": 10
+   "label": "Message"
   },
   {
    "fieldname": "subject",
    "fieldtype": "Data",
-   "label": "Subject",
-   "idx": 11
+   "label": "Subject"
   },
   {
    "fieldname": "body",
    "fieldtype": "Long Text",
-   "label": "Body",
-   "reqd": 1,
-   "idx": 12
+   "label": "Email Body"
   },
   {
-   "fieldname": "sec_appr",
+   "fieldname": "linkedin_message",
+   "fieldtype": "Small Text",
+   "label": "LinkedIn Message (manual only)"
+  },
+  {
+   "fieldname": "sb_67",
    "fieldtype": "Section Break",
-   "label": "Approval",
-   "idx": 13
+   "label": "Why this message"
+  },
+  {
+   "fieldname": "personalization_reason",
+   "fieldtype": "Small Text",
+   "label": "Personalization Reason"
+  },
+  {
+   "fieldname": "buying_signal_ref",
+   "fieldtype": "Small Text",
+   "label": "Buying Signal Reference"
+  },
+  {
+   "fieldname": "recommended_cta",
+   "fieldtype": "Data",
+   "label": "Recommended CTA"
+  },
+  {
+   "fieldname": "sources_used",
+   "fieldtype": "Small Text",
+   "label": "Sources Used"
+  },
+  {
+   "fieldname": "sb_68",
+   "fieldtype": "Section Break",
+   "label": "Approval & Sending"
   },
   {
    "fieldname": "approved_by",
    "fieldtype": "Link",
    "label": "Approved By",
    "options": "User",
-   "read_only": 1,
-   "idx": 14
+   "read_only": 1
   },
   {
    "fieldname": "approved_on",
    "fieldtype": "Datetime",
    "label": "Approved On",
-   "read_only": 1,
-   "idx": 15
-  },
-  {
-   "fieldname": "cb2",
-   "fieldtype": "Column Break",
-   "idx": 16
+   "read_only": 1
   },
   {
    "fieldname": "sent_on",
    "fieldtype": "Datetime",
-   "label": "Sent On",
-   "read_only": 1,
-   "idx": 17
+   "label": "Sent Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_by",
+   "fieldtype": "Link",
+   "label": "Sent By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_69",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sent_method",
+   "fieldtype": "Select",
+   "label": "Sent Method",
+   "options": "\nEmail via Savyant HQ\nMarked as Sent Manually",
+   "read_only": 1
   },
   {
    "fieldname": "reject_reason",
    "fieldtype": "Small Text",
-   "label": "Reject Reason",
-   "read_only": 1,
-   "idx": 18
+   "label": "Rejection Reason"
+  },
+  {
+   "fieldname": "human_feedback",
+   "fieldtype": "Small Text",
+   "label": "Revision Request from Approver"
+  },
+  {
+   "fieldname": "sb_70",
+   "fieldtype": "Section Break",
+   "label": "System"
+  },
+  {
+   "fieldname": "sequence_no",
+   "fieldtype": "Int",
+   "label": "Sequence No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reply",
+   "fieldtype": "Link",
+   "label": "Reply",
+   "options": "HQ Reply",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_by_agent",
+   "fieldtype": "Link",
+   "label": "Created By Agent",
+   "options": "HQ Agent",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Outreach Draft",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
   },
   {
-   "role": "HQ Approver",
-   "read": 1,
-   "write": 1,
-   "report": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1,
- "autoname": "DRAFT-.#####",
- "naming_rule": "Expression (old style)",
- "title_field": "subject"
+ "title_field": "subject",
+ "track_changes": 1
 }

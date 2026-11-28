@@ -1,157 +1,244 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "field:agent_name",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
   "agent_name",
+  "agent_code",
   "role_key",
-  "agent_type",
-  "cb1",
+  "agent_class",
+  "agent_role",
+  "cb_22",
   "enabled",
+  "agent_type",
   "sequence",
+  "sb_23",
   "model_tier",
   "custom_model",
-  "sec_desc",
+  "effort",
+  "cb_24",
+  "max_tokens",
+  "temperature",
+  "retry_limit",
+  "sb_25",
   "description",
   "tools",
-  "sec_prompt",
-  "system_prompt"
+  "sb_26",
+  "system_prompt",
+  "input_schema",
+  "output_schema"
  ],
  "fields": [
   {
+   "bold": 1,
    "fieldname": "agent_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Agent Name",
    "reqd": 1,
-   "unique": 1,
+   "unique": 1
+  },
+  {
+   "description": "e.g. AGENT-1",
+   "fieldname": "agent_code",
+   "fieldtype": "Data",
    "in_list_view": 1,
-   "idx": 1
+   "label": "Agent Code",
+   "read_only": 1
   },
   {
    "fieldname": "role_key",
    "fieldtype": "Select",
-   "label": "Role",
-   "options": "lead_finder\nlead_researcher\nlead_verifier\nlead_scorer\ncontact_finder\ncrm_sync\noutreach_writer\nfollowup_manager\nreply_classifier\nmeeting_scheduler\nreporter",
-   "reqd": 1,
-   "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 2
+   "label": "Role Key",
+   "options": "lead_hunter\nlead_qualifier\nvp_sales\nsenior_reviewer\nsales_director\nfollowup_manager\nreply_classifier\nmeeting_scheduler\nlead_finder\nlead_researcher\nlead_verifier\nlead_scorer\ncontact_finder\ncrm_sync\noutreach_writer\nreporter",
+   "reqd": 1
   },
   {
+   "default": "Primary",
+   "fieldname": "agent_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agent Class",
+   "options": "Primary\nAuxiliary\nRetired"
+  },
+  {
+   "fieldname": "agent_role",
+   "fieldtype": "Data",
+   "label": "Agent Role"
+  },
+  {
+   "fieldname": "cb_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "default": "LLM",
    "fieldname": "agent_type",
    "fieldtype": "Select",
    "label": "Agent Type",
-   "options": "LLM\nRule",
-   "default": "LLM",
-   "in_list_view": 1,
-   "idx": 3
-  },
-  {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 4
-  },
-  {
-   "fieldname": "enabled",
-   "fieldtype": "Check",
-   "label": "Enabled",
-   "default": "1",
-   "in_list_view": 1,
-   "idx": 5
+   "options": "LLM\nRule"
   },
   {
    "fieldname": "sequence",
    "fieldtype": "Int",
-   "label": "Sequence",
-   "idx": 6
+   "label": "Sequence"
   },
   {
+   "fieldname": "sb_23",
+   "fieldtype": "Section Break",
+   "label": "Model"
+  },
+  {
+   "default": "Default",
    "fieldname": "model_tier",
    "fieldtype": "Select",
    "label": "Model Tier",
-   "options": "Default\nFast",
-   "default": "Default",
-   "depends_on": "eval:doc.agent_type=='LLM'",
-   "idx": 7
+   "options": "Advanced\nDefault\nFast"
   },
   {
+   "description": "Optional exact model id; leave empty to use the tier from HQ Settings",
    "fieldname": "custom_model",
    "fieldtype": "Data",
-   "label": "Custom Model (optional)",
-   "depends_on": "eval:doc.agent_type=='LLM'",
-   "idx": 8
+   "label": "Model Override"
   },
   {
-   "fieldname": "sec_desc",
+   "description": "Thinking depth. Empty = model default",
+   "fieldname": "effort",
+   "fieldtype": "Select",
+   "label": "Effort",
+   "options": "\nlow\nmedium\nhigh\nxhigh\nmax"
+  },
+  {
+   "fieldname": "cb_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = HQ Settings default",
+   "fieldname": "max_tokens",
+   "fieldtype": "Int",
+   "label": "Max Output Tokens"
+  },
+  {
+   "description": "Only sent to models that accept sampling parameters; current Claude 5.x models reject it and it is ignored for them",
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature"
+  },
+  {
+   "description": "Empty = HQ Settings default",
+   "fieldname": "retry_limit",
+   "fieldtype": "Int",
+   "label": "Retry Limit"
+  },
+  {
+   "fieldname": "sb_25",
    "fieldtype": "Section Break",
-   "label": "Description",
-   "idx": 9
+   "label": "Responsibilities"
   },
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "What this agent does",
-   "idx": 10
+   "label": "Agent Description"
   },
   {
+   "description": "Comma separated; the agent can call only these",
    "fieldname": "tools",
    "fieldtype": "Small Text",
-   "label": "Tools (comma separated)",
-   "depends_on": "eval:doc.agent_type=='LLM'",
-   "idx": 11
+   "label": "Enabled Tools"
   },
   {
-   "fieldname": "sec_prompt",
+   "collapsible": 1,
+   "fieldname": "sb_26",
    "fieldtype": "Section Break",
-   "label": "System Prompt",
-   "depends_on": "eval:doc.agent_type=='LLM'",
-   "idx": 12
+   "label": "Prompt & Schemas"
   },
   {
    "fieldname": "system_prompt",
    "fieldtype": "Code",
    "label": "System Prompt",
-   "options": "Markdown",
-   "idx": 13
+   "options": "Markdown"
+  },
+  {
+   "fieldname": "input_schema",
+   "fieldtype": "Code",
+   "label": "Input Schema",
+   "options": "JSON"
+  },
+  {
+   "description": "Agent output is validated against this schema before anything is saved",
+   "fieldname": "output_schema",
+   "fieldtype": "Code",
+   "label": "Output Schema",
+   "options": "JSON"
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Agent",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "HQ Approver",
    "read": 1,
    "report": 1,
-   "print": 1
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
  "sort_field": "sequence",
  "sort_order": "ASC",
  "states": [],
- "track_changes": 1,
- "autoname": "field:agent_name",
- "naming_rule": "By fieldname",
- "title_field": "agent_name"
+ "title_field": "agent_name",
+ "track_changes": 1
 }

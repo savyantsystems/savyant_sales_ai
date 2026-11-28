@@ -1,357 +1,544 @@
 {
  "actions": [],
- "allow_rename": 0,
- "creation": "2026-11-26 19:45:00.000000",
+ "autoname": "PROS-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
  "doctype": "DocType",
- "editable_grid": 0,
  "engine": "InnoDB",
  "field_order": [
+  "tab_40",
   "company_name",
+  "website",
   "region",
   "country",
   "city",
-  "website",
+  "cb_41",
   "industry",
-  "cb1",
-  "status",
-  "fit_score",
-  "verified",
-  "do_not_contact",
+  "industry_category",
   "registration_number",
+  "company_status",
+  "first_discovered",
+  "sb_42",
+  "employee_count",
   "employee_estimate",
-  "sec_signal",
+  "cb_43",
+  "employee_count_type",
+  "employee_evidence",
+  "sb_44",
+  "status",
+  "qualification_status",
+  "verified",
+  "needs_manual_review",
+  "cb_45",
+  "priority",
+  "fit_score",
+  "conversion_probability",
+  "outreach_ready",
+  "do_not_contact",
+  "tab_46",
   "buying_signal",
+  "buying_signal_category",
+  "discovery_source",
+  "source_published_on",
+  "cb_47",
+  "current_erp",
+  "erp_category",
+  "migration_opportunity",
+  "sb_48",
   "signal_summary",
-  "cb2",
+  "research_summary",
+  "reason_potential",
+  "qualification_note",
   "score_reason",
-  "verification_note",
-  "sec_contact",
+  "tab_49",
+  "primary_contact",
   "contact_name",
   "contact_role",
-  "cb3",
+  "cb_50",
   "contact_email",
   "contact_linkedin",
   "contact_source",
-  "sec_evidence",
+  "sb_51",
+  "business_email",
+  "business_email_source",
+  "tab_52",
   "evidence",
-  "sec_meta",
+  "tab_53",
   "source_agent",
   "found_in_run",
   "erpnext_lead",
   "last_contacted_on",
-  "cb4",
+  "cb_54",
   "scored",
-  "contact_checked",
   "website_domain",
   "dedupe_key",
+  "duplicate_of",
   "notes"
  ],
  "fields": [
   {
+   "fieldname": "tab_40",
+   "fieldtype": "Tab Break",
+   "label": "Company"
+  },
+  {
+   "bold": 1,
    "fieldname": "company_name",
    "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
    "label": "Company Name",
-   "reqd": 1,
-   "in_list_view": 1,
-   "bold": 1,
-   "idx": 1
-  },
-  {
-   "fieldname": "region",
-   "fieldtype": "Select",
-   "label": "Region",
-   "options": "India\nUK\nEurope\nUAE",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "idx": 2
-  },
-  {
-   "fieldname": "country",
-   "fieldtype": "Data",
-   "label": "Country",
-   "idx": 3
-  },
-  {
-   "fieldname": "city",
-   "fieldtype": "Data",
-   "label": "City",
-   "idx": 4
+   "reqd": 1
   },
   {
    "fieldname": "website",
    "fieldtype": "Data",
+   "in_global_search": 1,
    "label": "Website",
-   "options": "URL",
-   "idx": 5
+   "options": "URL"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Region",
+   "options": "\nIndia\nUK\nEurope\nUAE"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Country"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "cb_41",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "industry",
    "fieldtype": "Data",
-   "label": "Industry",
-   "in_standard_filter": 1,
-   "idx": 6
+   "label": "Industry"
   },
   {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break",
-   "idx": 7
-  },
-  {
-   "fieldname": "status",
+   "fieldname": "industry_category",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "New\nResearched\nVerified\nRejected\nUnqualified\nContacted\nReplied\nInterested\nMeeting\nNo Response\nNot Interested\nConverted",
-   "default": "New",
-   "in_list_view": 1,
    "in_standard_filter": 1,
-   "idx": 8
-  },
-  {
-   "fieldname": "fit_score",
-   "fieldtype": "Int",
-   "label": "Fit Score",
-   "in_list_view": 1,
-   "idx": 9
-  },
-  {
-   "fieldname": "verified",
-   "fieldtype": "Check",
-   "label": "Verified (2+ sources)",
-   "idx": 10
-  },
-  {
-   "fieldname": "do_not_contact",
-   "fieldtype": "Check",
-   "label": "Do Not Contact",
-   "idx": 11
+   "label": "Industry Category",
+   "options": "\nManufacturing\nTrading\nFMCG\nWholesale\nLogistics\nWarehousing\nRetail\nServices\nOther"
   },
   {
    "fieldname": "registration_number",
    "fieldtype": "Data",
-   "label": "Registration Number",
-   "idx": 12
+   "label": "Registration Number"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "company_status",
+   "fieldtype": "Select",
+   "label": "Company Status",
+   "options": "Unknown\nActive\nInactive\nDissolved"
+  },
+  {
+   "fieldname": "first_discovered",
+   "fieldtype": "Datetime",
+   "in_standard_filter": 1,
+   "label": "First Discovered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_42",
+   "fieldtype": "Section Break",
+   "label": "Employees"
+  },
+  {
+   "fieldname": "employee_count",
+   "fieldtype": "Int",
+   "label": "Employee Count (if exact)"
   },
   {
    "fieldname": "employee_estimate",
    "fieldtype": "Data",
-   "label": "Employee Estimate",
-   "idx": 13
+   "label": "Employee Range / Estimate"
   },
   {
-   "fieldname": "sec_signal",
+   "fieldname": "cb_43",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "employee_count_type",
+   "fieldtype": "Select",
+   "label": "Employee Count Type",
+   "options": "Unknown\nExact\nEstimated"
+  },
+  {
+   "fieldname": "employee_evidence",
+   "fieldtype": "Small Text",
+   "label": "Employee Count Source"
+  },
+  {
+   "fieldname": "sb_44",
    "fieldtype": "Section Break",
-   "label": "Buying Signal",
-   "idx": 14
+   "label": "Status"
+  },
+  {
+   "default": "Discovered",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Pipeline Stage",
+   "options": "Discovered\nNeeds More Information\nQualified\nRejected\nScored\nNurture\nDraft Ready\nContacted\nReplied\nInterested\nMeeting\nConverted\nNo Response\nNot Interested"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "qualification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Qualification Status",
+   "options": "Pending\nQualified\nRejected\nNeeds More Information"
+  },
+  {
+   "description": "Set only when two independent domains confirm the company",
+   "fieldname": "verified",
+   "fieldtype": "Check",
+   "label": "Verified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "needs_manual_review",
+   "fieldtype": "Check",
+   "label": "Needs Manual Review"
+  },
+  {
+   "fieldname": "cb_45",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "\nHOT\nWARM\nLOW PRIORITY\nREJECT / NURTURE"
+  },
+  {
+   "fieldname": "fit_score",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Lead Score"
+  },
+  {
+   "fieldname": "conversion_probability",
+   "fieldtype": "Percent",
+   "label": "Est. Conversion Probability (AI estimate)"
+  },
+  {
+   "description": "Qualified and has a business email published on a source page",
+   "fieldname": "outreach_ready",
+   "fieldtype": "Check",
+   "label": "Outreach Ready",
+   "read_only": 1
+  },
+  {
+   "fieldname": "do_not_contact",
+   "fieldtype": "Check",
+   "label": "Do Not Contact"
+  },
+  {
+   "fieldname": "tab_46",
+   "fieldtype": "Tab Break",
+   "label": "Buying Signal & ERP"
   },
   {
    "fieldname": "buying_signal",
    "fieldtype": "Data",
-   "label": "Buying Signal",
-   "in_list_view": 1,
-   "idx": 15
+   "in_standard_filter": 1,
+   "label": "Buying Signal"
+  },
+  {
+   "fieldname": "buying_signal_category",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Buying Signal Category",
+   "options": "\nERP Hiring\nWarehouse & Operational Expansion\nERP Migration\nERPNext-Specific Intent\nDigital Transformation\nOther"
+  },
+  {
+   "fieldname": "discovery_source",
+   "fieldtype": "Data",
+   "label": "Discovery Source URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "source_published_on",
+   "fieldtype": "Date",
+   "label": "Source Publication Date"
+  },
+  {
+   "fieldname": "cb_47",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_erp",
+   "fieldtype": "Data",
+   "label": "Current ERP / Software"
+  },
+  {
+   "fieldname": "erp_category",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "ERP Category",
+   "options": "\nERP Replacement Opportunity\nERP Migration Opportunity\nAccounting / Tally-Based Operations\nExcel / Manual Operations\nNew ERP Implementation\nERPNext-Specific Requirement\nERP Integration / Customization\nUnknown / Not Verified"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "migration_opportunity",
+   "fieldtype": "Select",
+   "label": "Migration Opportunity",
+   "options": "Unknown\nYes\nPossible\nNo"
+  },
+  {
+   "fieldname": "sb_48",
+   "fieldtype": "Section Break",
+   "label": ""
   },
   {
    "fieldname": "signal_summary",
    "fieldtype": "Small Text",
-   "label": "Signal Summary",
-   "idx": 16
+   "label": "Buying Signal Summary"
   },
   {
-   "fieldname": "cb2",
-   "fieldtype": "Column Break",
-   "idx": 17
+   "fieldname": "research_summary",
+   "fieldtype": "Long Text",
+   "label": "Research Summary"
+  },
+  {
+   "fieldname": "reason_potential",
+   "fieldtype": "Small Text",
+   "label": "Why a Potential Customer"
+  },
+  {
+   "fieldname": "qualification_note",
+   "fieldtype": "Long Text",
+   "label": "Qualification Note",
+   "read_only": 1
   },
   {
    "fieldname": "score_reason",
    "fieldtype": "Small Text",
-   "label": "Score Reason",
-   "read_only": 1,
-   "idx": 18
+   "label": "Score Summary",
+   "read_only": 1
   },
   {
-   "fieldname": "verification_note",
-   "fieldtype": "Small Text",
-   "label": "Verification Note",
-   "idx": 19
+   "fieldname": "tab_49",
+   "fieldtype": "Tab Break",
+   "label": "Contact"
   },
   {
-   "fieldname": "sec_contact",
-   "fieldtype": "Section Break",
-   "label": "Contact",
-   "idx": 20
+   "fieldname": "primary_contact",
+   "fieldtype": "Link",
+   "label": "Primary Contact",
+   "options": "HQ Contact"
   },
   {
    "fieldname": "contact_name",
    "fieldtype": "Data",
    "label": "Contact Name",
-   "idx": 21
+   "read_only": 1
   },
   {
    "fieldname": "contact_role",
    "fieldtype": "Data",
-   "label": "Contact Role",
-   "idx": 22
+   "label": "Designation",
+   "read_only": 1
   },
   {
-   "fieldname": "cb3",
-   "fieldtype": "Column Break",
-   "idx": 23
+   "fieldname": "cb_50",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "contact_email",
    "fieldtype": "Data",
    "label": "Contact Email",
    "options": "Email",
-   "idx": 24
+   "read_only": 1
   },
   {
    "fieldname": "contact_linkedin",
    "fieldtype": "Data",
-   "label": "Contact LinkedIn",
-   "options": "URL",
-   "idx": 25
+   "label": "Public Profile URL",
+   "read_only": 1
   },
   {
    "fieldname": "contact_source",
    "fieldtype": "Data",
-   "label": "Contact Source URL",
-   "options": "URL",
-   "idx": 26
+   "label": "Contact Source",
+   "read_only": 1
   },
   {
-   "fieldname": "sec_evidence",
+   "fieldname": "sb_51",
    "fieldtype": "Section Break",
-   "label": "Evidence",
-   "idx": 27
+   "label": "Company Business Email"
+  },
+  {
+   "fieldname": "business_email",
+   "fieldtype": "Data",
+   "label": "Business Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "business_email_source",
+   "fieldtype": "Data",
+   "label": "Business Email Source",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_52",
+   "fieldtype": "Tab Break",
+   "label": "Evidence"
   },
   {
    "fieldname": "evidence",
    "fieldtype": "Table",
    "label": "Evidence",
-   "options": "HQ Prospect Evidence",
-   "idx": 28
+   "options": "HQ Prospect Evidence"
   },
   {
-   "fieldname": "sec_meta",
-   "fieldtype": "Section Break",
-   "label": "Pipeline",
-   "collapsible": 1,
-   "idx": 29
+   "fieldname": "tab_53",
+   "fieldtype": "Tab Break",
+   "label": "System"
   },
   {
    "fieldname": "source_agent",
    "fieldtype": "Link",
-   "label": "Found By Agent",
+   "label": "Source Agent",
    "options": "HQ Agent",
-   "read_only": 1,
-   "idx": 30
+   "read_only": 1
   },
   {
    "fieldname": "found_in_run",
    "fieldtype": "Link",
    "label": "Found In Run",
    "options": "HQ Run",
-   "read_only": 1,
-   "idx": 31
+   "read_only": 1
   },
   {
    "fieldname": "erpnext_lead",
    "fieldtype": "Data",
    "label": "ERPNext Lead",
-   "read_only": 1,
-   "idx": 32
+   "read_only": 1
   },
   {
    "fieldname": "last_contacted_on",
    "fieldtype": "Datetime",
    "label": "Last Contacted On",
-   "read_only": 1,
-   "idx": 33
+   "read_only": 1
   },
   {
-   "fieldname": "cb4",
-   "fieldtype": "Column Break",
-   "idx": 34
+   "fieldname": "cb_54",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "scored",
    "fieldtype": "Check",
    "label": "Scored",
-   "read_only": 1,
-   "idx": 35
-  },
-  {
-   "fieldname": "contact_checked",
-   "fieldtype": "Check",
-   "label": "Contact Search Done",
-   "read_only": 1,
-   "idx": 36
+   "read_only": 1
   },
   {
    "fieldname": "website_domain",
    "fieldtype": "Data",
    "label": "Website Domain",
    "read_only": 1,
-   "search_index": 1,
-   "idx": 37
+   "search_index": 1
   },
   {
    "fieldname": "dedupe_key",
    "fieldtype": "Data",
-   "label": "Dedupe Key",
+   "label": "Duplicate Identifier",
    "read_only": 1,
-   "unique": 1,
-   "hidden": 1,
-   "length": 180,
-   "idx": 38
+   "unique": 1
+  },
+  {
+   "fieldname": "duplicate_of",
+   "fieldtype": "Link",
+   "label": "Duplicate Of",
+   "options": "HQ Prospect",
+   "read_only": 1
   },
   {
    "fieldname": "notes",
    "fieldtype": "Small Text",
-   "label": "Notes",
-   "idx": 39
+   "label": "Notes"
   }
  ],
  "index_web_pages_for_search": 0,
- "issingle": 0,
- "istable": 0,
  "links": [],
- "modified": "2026-11-26 19:45:00.000000",
+ "modified": "2026-11-26 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Savyant HQ",
  "name": "HQ Prospect",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
    "create": 1,
    "delete": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
   },
   {
-   "role": "HQ Approver",
-   "read": 1,
-   "write": 1,
-   "report": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
   }
  ],
+ "search_fields": "company_name,country,priority",
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1,
- "autoname": "PROS-.#####",
- "naming_rule": "Expression (old style)",
  "title_field": "company_name",
- "show_title_field_in_link": 1,
- "search_fields": "company_name,country,status"
+ "track_changes": 1
 }

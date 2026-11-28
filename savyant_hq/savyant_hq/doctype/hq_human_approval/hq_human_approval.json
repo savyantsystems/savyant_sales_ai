@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "autoname": "APPR-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "outreach_draft",
+  "prospect",
+  "assigned_approver",
+  "approval_status",
+  "cb_75",
+  "approved_on",
+  "rejected_on",
+  "action_by",
+  "manual_review",
+  "sb_76",
+  "approval_comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "outreach_draft",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Outreach Draft",
+   "options": "HQ Outreach Draft",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Prospect",
+   "options": "HQ Prospect"
+  },
+  {
+   "fieldname": "assigned_approver",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assigned Approver",
+   "options": "User"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Approval Status",
+   "options": "Pending\nApproved\nRejected\nRevision Requested\nSent"
+  },
+  {
+   "fieldname": "cb_75",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_on",
+   "fieldtype": "Datetime",
+   "label": "Rejected On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "action_by",
+   "fieldtype": "Link",
+   "label": "Action By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "description": "Agent 4 could not approve within the revision limit",
+   "fieldname": "manual_review",
+   "fieldtype": "Check",
+   "label": "Manual Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_76",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "approval_comments",
+   "fieldtype": "Small Text",
+   "label": "Approval Comments"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Human Approval",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

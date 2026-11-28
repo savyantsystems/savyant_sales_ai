@@ -1,345 +1,213 @@
-// Savyant HQ: live agent map + sped-up replay of any run
+// Savyant HQ: AI Agent Map - the five-agent workflow, live status, and a sped-up replay of any run.
 
 frappe.pages["hq-agent-map"].on_page_load = function (wrapper) {
-	const page = frappe.ui.make_app_page({
-		parent: wrapper,
-		title: __("HQ Agent Map"),
-		single_column: true,
-	});
-	wrapper.hq_map = new HQAgentMap(page, wrapper);
+	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("AI Agent Map"), single_column: true });
+	wrapper.hq_map = new HQAgentMap(page);
 };
+frappe.pages["hq-agent-map"].on_page_show = (wrapper) => wrapper.hq_map && wrapper.hq_map.refresh();
 
-frappe.pages["hq-agent-map"].on_page_show = function (wrapper) {
-	if (wrapper.hq_map) wrapper.hq_map.refresh();
-};
-
-const HQ_BOX = { w: 172, h: 64, gapX: 190, gapY: 118, x0: 16, y0: 28, cols: 4 };
-const HQ_TOOL = { x: 812, w: 172, h: 24, gap: 30, y0: 16 };
+const HQ_STATUS = { Idle: "", Running: "run", Completed: "good", Failed: "bad", Waiting: "warn", "Requires Review": "warn", "Setup needed": "warn" };
 
 class HQAgentMap {
-	constructor(page, wrapper) {
+	constructor(page) {
 		this.page = page;
-		this.wrapper = wrapper;
 		this.data = null;
 		this.replay_token = 0;
 		this.replaying = false;
-		this.timers = {};
+		if (frappe.user.has_role(["HQ Administrator", "System Manager"])) {
+			page.set_primary_action(__("Run Now"), () => window.hq_run_dialog(() => this.refresh()), "play");
+		}
+		page.add_inner_button(__("Replay Run"), () => this.replay());
+		page.add_inner_button(__("Stop Replay"), () => this.stop_replay());
+		page.add_inner_button(__("Office (3D)"), () => frappe.set_route("hq-office"));
+		this.run_field = page.add_field({ fieldname: "run", label: __("Run to replay"), fieldtype: "Link", options: "HQ Run" });
 
-		this.page.set_primary_action(__("Run Now"), () => this.run_now(), "play");
-		this.page.add_inner_button(__("Replay Run"), () => this.replay());
-		this.page.add_inner_button(__("Stop Replay"), () => this.stop_replay());
-		this.page.add_inner_button(__("Refresh"), () => this.refresh());
-		this.run_field = this.page.add_field({
-			fieldname: "run",
-			label: __("Run to replay"),
-			fieldtype: "Link",
-			options: "HQ Run",
+		this.$body = $(`<div class="hq-page">
+			<style>
+				.hq-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; }
+				@media (max-width: 1100px) { .hq-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+				@media (max-width: 640px) { .hq-flow { grid-template-columns: 1fr; } }
+				.hq-agent { position: relative; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+				.hq-agent:hover { border-color: var(--primary); }
+				.hq-agent.is-running { border-color: var(--hq-s1); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hq-s1) 30%, transparent); }
+				.hq-agent.is-error { border-color: var(--hq-bad); }
+				.hq-agent.is-disabled { opacity: .45; }
+				.hq-flow > .hq-agent:not(:last-child)::after { content: "→"; position: absolute; right: -20px; top: 40%; color: var(--text-muted); font-size: 16px; }
+				@media (max-width: 1100px) { .hq-flow > .hq-agent::after { display: none; } }
+				.hq-agent .code { font-size: 11px; color: var(--text-muted); letter-spacing: .05em; }
+				.hq-agent .nm { font-weight: 600; font-size: 14px; margin: 2px 0; }
+				.hq-agent .rl { font-size: 11.5px; color: var(--text-muted); min-height: 30px; }
+				.hq-agent .ln { display: flex; justify-content: space-between; font-size: 11.5px; padding-top: 4px; color: var(--text-muted); gap: 6px; }
+				.hq-agent .ln b { color: var(--text-color); font-weight: 500; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+				.hq-agent .err { font-size: 11px; color: var(--hq-bad); margin-top: 6px; max-height: 32px; overflow: hidden; }
+				.hq-aux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+				@media (max-width: 900px) { .hq-aux { grid-template-columns: 1fr; } }
+				.hq-feed-small { max-height: 520px; overflow-y: auto; font-size: 12px; }
+				.hq-feed-small .r { padding: 6px 2px; border-bottom: 1px dashed var(--border-color); }
+				.hq-feed-small .r.err b { color: var(--hq-bad); }
+				.hq-runs .r { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border-color); cursor: pointer; font-size: 12px; }
+			</style>
+			<div class="hq-tiles"></div>
+			<div class="hq-card" style="margin-bottom:14px"><h6>${__("Core workflow (orchestrated by Agent 5)")}</h6><div class="hq-flow"></div></div>
+			<div class="hq-card" style="margin-bottom:14px"><h6>${__("Auxiliary agents")}</h6><div class="hq-aux"></div></div>
+			<div class="hq-grid cols-2">
+				<div class="hq-card"><h6>${__("Activity")} <span class="replay-status" style="float:right;text-transform:none;letter-spacing:0;font-weight:400"></span></h6><div class="hq-feed-small"></div></div>
+				<div class="hq-card hq-runs"><h6>${__("Recent runs (click to replay)")}</h6><div class="runs"></div></div>
+			</div>
+		</div>`).appendTo(page.body);
+		frappe.realtime.on("hq_agent_event", (d) => {
+			if (this.replaying || !this.data) return;
+			this.apply_event(d);
+			if (d.type === "run" || (d.type === "task" && d.status !== "Running")) this.refresh_soon();
 		});
-
-		this.make_layout();
-		this.bind_realtime();
 		this.refresh();
 	}
 
-	make_layout() {
-		$(this.page.body).html(`
-			<style>
-				.hq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding: 4px 0 24px; }
-				@media (max-width: 1100px) { .hq-wrap { grid-template-columns: 1fr; } }
-				.hq-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
-				.hq-tile { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; cursor: default; }
-				.hq-tile.link { cursor: pointer; }
-				.hq-tile .v { font-size: 22px; font-weight: 600; color: var(--heading-color, var(--text-color)); line-height: 1.2; }
-				.hq-tile .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
-				.hq-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; }
-				.hq-canvas svg { width: 100%; height: auto; display: block; }
-				.hq-node rect { fill: var(--fg-color, var(--card-bg)); stroke: var(--border-color); stroke-width: 1.2; transition: stroke .2s, fill .2s; }
-				.hq-node .t1 { font-size: 13px; font-weight: 600; fill: var(--text-color); }
-				.hq-node .t2 { font-size: 10.5px; fill: var(--text-muted); }
-				.hq-node .t3 { font-size: 10.5px; fill: var(--text-muted); }
-				.hq-node .dot { fill: var(--gray-400, #bbb); }
-				.hq-node.is-running rect { stroke: var(--primary); stroke-width: 2.4; fill: var(--control-bg, var(--card-bg)); }
-				.hq-node.is-running .dot { fill: var(--primary); animation: hqpulse 1s infinite; }
-				.hq-node.is-done .dot { fill: var(--green-500, #2e9e5b); }
-				.hq-node.is-error .dot { fill: var(--red-500, #e03636); }
-				.hq-node.is-disabled { opacity: .38; }
-				@keyframes hqpulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
-				.hq-tool rect { fill: var(--control-bg, var(--card-bg)); stroke: var(--border-color); }
-				.hq-tool text { font-size: 11px; fill: var(--text-muted); font-family: var(--font-stack-monospace, monospace); }
-				.hq-tool.is-active rect { stroke: var(--primary); stroke-width: 2; }
-				.hq-tool.is-active text { fill: var(--text-color); }
-				.hq-edge { stroke: var(--border-color); stroke-width: 1; fill: none; opacity: .55; }
-				.hq-edge.is-active { stroke: var(--primary); stroke-width: 2; opacity: 1; }
-				.hq-flow { stroke: var(--text-muted); stroke-width: 1.4; fill: none; marker-end: url(#hq-arrow); opacity: .7; }
-				.hq-side h6 { margin: 4px 0 8px; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
-				.hq-replay-status { font-size: 12px; color: var(--text-muted); min-height: 18px; margin-bottom: 6px; }
-				.hq-feed { max-height: 640px; overflow-y: auto; font-size: 12px; }
-				.hq-feed .row { padding: 6px 2px; border-bottom: 1px dashed var(--border-color); }
-				.hq-feed .row b { color: var(--text-color); }
-				.hq-feed .row .m { color: var(--text-muted); word-break: break-word; }
-				.hq-feed .row.err b { color: var(--red-500, #e03636); }
-				.hq-runs { font-size: 12px; margin-top: 14px; }
-				.hq-runs .r { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border-color); cursor: pointer; }
-			</style>
-			<div class="hq-stats"></div>
-			<div class="hq-wrap">
-				<div class="hq-card hq-canvas"></div>
-				<div class="hq-card hq-side">
-					<div class="hq-replay-status"></div>
-					<h6>${__("Activity")}</h6>
-					<div class="hq-feed"></div>
-					<div class="hq-runs"></div>
-				</div>
-			</div>
-		`);
-		this.$stats = $(this.page.body).find(".hq-stats");
-		this.$canvas = $(this.page.body).find(".hq-canvas");
-		this.$feed = $(this.page.body).find(".hq-feed");
-		this.$status = $(this.page.body).find(".hq-replay-status");
-		this.$runs = $(this.page.body).find(".hq-runs");
+	refresh_soon() {
+		clearTimeout(this._t);
+		this._t = setTimeout(() => this.refresh(), 2500);
 	}
 
 	refresh() {
 		return frappe.call("savyant_hq.api.get_map_data").then((r) => {
 			this.data = r.message;
 			this.render_stats();
-			if (!this.replaying) this.render_map();
+			if (!this.replaying) this.render_agents();
 			this.render_runs();
 		});
 	}
 
-	run_now() {
-		frappe.call({ method: "savyant_hq.api.run_now", type: "POST" }).then((r) => {
-			frappe.show_alert({ message: __("Run {0} started", [r.message]), indicator: "green" });
-			this.refresh();
-		});
-	}
-
-	// ------------------------------------------------------------ rendering
-
 	render_stats() {
-		const s = this.data.stats || {};
+		const s = this.data.stats, f = s.funnel;
 		const tiles = [
-			[__("Found (24h)"), s.companies_found || 0],
-			[__("Verified (total)"), s.verified_total || 0],
-			[__("Waiting approval"), s.drafts_pending_approval || 0, "approval"],
-			[__("Sent (24h)"), s.emails_sent_in_period || 0],
-			[__("Replies (24h)"), (s.replies_in_period || []).length],
-			[__("Spent today"), "$" + (s.spent_today_usd || 0).toFixed(2)],
-			[__("Mode"), s.dry_run ? __("Dry run") : __("Live")],
+			[f.Discovered, __("Discovered today")],
+			[`${s.qualified_today} / ${s.daily_target}`, __("Qualified vs target")],
+			[s.hot, __("Hot leads")],
+			[s.in_review, __("Drafts in agent review")],
+			[s.pending_approval, __("Waiting human approval"), "hq-outreach"],
+			["$" + Number(s.spent_today || 0).toFixed(2), __("AI spend today")],
+			[this.data.engine.mode === "simulation" ? __("Simulation") : this.data.engine.provider, __("AI engine") + (s.dry_run ? " · " + __("dry run") : "")],
 		];
-		this.$stats.html(
-			tiles
-				.map(
-					([l, v, link]) =>
-						`<div class="hq-tile ${link ? "link" : ""}" data-link="${link || ""}"><div class="v">${frappe.utils.escape_html(String(v))}</div><div class="l">${l}</div></div>`
-				)
-				.join("")
+		this.$body.find(".hq-tiles").html(
+			tiles.map(([v, l, route]) => `<div class="hq-tile ${route ? "link" : ""}" data-route="${route || ""}"><div class="v">${frappe.utils.escape_html(String(v))}</div><div class="l">${l}</div></div>`).join("")
 		);
-		this.$stats.find('[data-link="approval"]').on("click", () => frappe.set_route("List", "HQ Outreach Draft", { status: "Pending Approval" }));
+		this.$body.find(".hq-tile.link").on("click", (e) => frappe.set_route(e.currentTarget.dataset.route));
 	}
 
-	agent_pos(i) {
-		const row = Math.floor(i / HQ_BOX.cols);
-		let col = i % HQ_BOX.cols;
-		if (row % 2 === 1) col = HQ_BOX.cols - 1 - col; // snake layout follows the pipeline
-		return { x: HQ_BOX.x0 + col * HQ_BOX.gapX, y: HQ_BOX.y0 + row * HQ_BOX.gapY };
+	card(a) {
+		const esc = frappe.utils.escape_html, t = a.today || {};
+		const done = t.Completed || 0, failed = t.Failed || 0, running = t.Running || 0;
+		return `<div class="hq-agent ${a.enabled ? "" : "is-disabled"} ${a.status === "Running" ? "is-running" : ""} ${a.status === "Failed" ? "is-error" : ""}" data-agent="${esc(a.name)}" title="${esc(a.description || "")}\n${__("Tools")}: ${esc((a.tool_list || []).join(", "))}">
+			<div class="code">${esc(a.agent_code || "")}</div>
+			<div class="nm">${esc(a.agent_name)}</div>
+			<div class="rl">${esc(a.agent_role || "")}</div>
+			<div class="ln"><span class="hq-pill ${HQ_STATUS[a.status] || ""} st"><i></i><span class="stt">${__(a.enabled ? a.status : "Disabled")}</span></span></div>
+			<div class="ln"><span>${__("Current task")}</span><b class="cur">${esc(a.current_task || "-")}</b></div>
+			<div class="ln"><span>${__("Today")}</span><b>✓ ${done} · ✗ ${failed}${t.Blocked ? " · ⚠ " + t.Blocked : ""}${running ? " · ▶ " + running : ""}</b></div>
+			<div class="ln"><span>${__("Waiting items")}</span><b>${a.waiting_items || 0}</b></div>
+			<div class="ln"><span>${__("Last run")}</span><b>${a.last_execution ? frappe.datetime.prettyDate(a.last_execution) : "-"}</b></div>
+			<div class="ln"><span>${__("Tokens today")}</span><b>${format_number(a.tokens_today || 0, null, 0)}</b></div>
+			<div class="ln"><span>${__("Model (last task)")}</span><b>${esc(a.last_model || "-")}</b></div>
+			${a.last_error ? `<div class="err">${esc(a.last_error.split("\n").filter(Boolean).pop() || "")}</div>` : ""}
+		</div>`;
 	}
 
-	render_map() {
-		const esc = frappe.utils.escape_html;
+	render_agents() {
 		const agents = this.data.agents || [];
-		const tools = this.data.tools || [];
-		this.pos = {};
-		this.tool_pos = {};
-		agents.forEach((a, i) => (this.pos[a.name] = this.agent_pos(i)));
-		tools.forEach((t, i) => (this.tool_pos[t] = { x: HQ_TOOL.x, y: HQ_TOOL.y0 + i * HQ_TOOL.gap }));
-
-		const rows = Math.ceil(agents.length / HQ_BOX.cols) || 1;
-		const height = Math.max(HQ_BOX.y0 + rows * HQ_BOX.gapY, HQ_TOOL.y0 + tools.length * HQ_TOOL.gap + 10);
-
-		let edges = "";
-		agents.forEach((a) => {
-			const p = this.pos[a.name];
-			(a.tool_list || []).forEach((t) => {
-				const tp = this.tool_pos[t];
-				if (!tp) return;
-				const x1 = p.x + HQ_BOX.w, y1 = p.y + HQ_BOX.h / 2, x2 = tp.x, y2 = tp.y + HQ_TOOL.h / 2;
-				const mx = (x1 + x2) / 2;
-				edges += `<path class="hq-edge" data-agent="${esc(a.name)}" data-tool="${esc(t)}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
-			});
-		});
-
-		let flow = "";
-		for (let i = 0; i < agents.length - 1; i++) {
-			const a = this.pos[agents[i].name], b = this.pos[agents[i + 1].name];
-			if (a.y === b.y) {
-				const leftToRight = b.x > a.x;
-				const x1 = leftToRight ? a.x + HQ_BOX.w : a.x, x2 = leftToRight ? b.x - 4 : b.x + HQ_BOX.w + 4;
-				flow += `<path class="hq-flow" d="M${x1},${a.y + HQ_BOX.h / 2} L${x2},${b.y + HQ_BOX.h / 2}"/>`;
-			} else {
-				const x = a.x + HQ_BOX.w / 2;
-				flow += `<path class="hq-flow" d="M${x},${a.y + HQ_BOX.h} L${x},${b.y - 4}"/>`;
-			}
-		}
-
-		const nodes = agents
-			.map((a) => {
-				const p = this.pos[a.name];
-				const t = a.today || {};
-				const desc = (a.description || "").length > 30 ? a.description.slice(0, 29) + "…" : a.description || "";
-				const cls = ["hq-node", a.enabled ? "" : "is-disabled", t.Running ? "is-running" : "", t.Failed ? "is-error" : t.Completed ? "is-done" : ""].join(" ");
-				return `<g class="${cls}" data-agent="${esc(a.name)}" transform="translate(${p.x},${p.y})">
-					<title>${esc(a.description || "")}</title>
-					<rect rx="10" width="${HQ_BOX.w}" height="${HQ_BOX.h}"/>
-					<circle class="dot" cx="${HQ_BOX.w - 14}" cy="14" r="5"/>
-					<text class="t1" x="12" y="21">${a.sequence || ""}. ${esc(a.agent_name)}</text>
-					<text class="t2" x="12" y="38">${esc(desc)}</text>
-					<text class="t3" x="12" y="55">${a.agent_type === "Rule" ? __("rule") : esc(a.model_tier || "")} · ${__("today")} ✓${t.Completed || 0} ✗${t.Failed || 0}</text>
-				</g>`;
-			})
-			.join("");
-
-		const toolNodes = tools
-			.map((t) => {
-				const p = this.tool_pos[t];
-				return `<g class="hq-tool" data-tool="${esc(t)}" transform="translate(${p.x},${p.y})"><rect rx="6" width="${HQ_TOOL.w}" height="${HQ_TOOL.h}"/><text x="10" y="16">${esc(t)}</text></g>`;
-			})
-			.join("");
-
-		this.$canvas.html(`
-			<svg viewBox="0 0 1000 ${height}" style="color:var(--text-muted)" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${__("Agent map")}">
-				<defs><marker id="hq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".6"/></marker></defs>
-				<text x="${HQ_BOX.x0}" y="16" style="font-size:11px;fill:var(--text-muted)">${__("AGENTS (pipeline order)")}</text>
-				<text x="${HQ_TOOL.x}" y="10" style="font-size:11px;fill:var(--text-muted)">${__("TOOLS")}</text>
-				${edges}${flow}${nodes}${toolNodes}
-			</svg>`);
-		this.$canvas.find(".hq-node").on("click", (e) => frappe.set_route("Form", "HQ Agent", $(e.currentTarget).attr("data-agent")));
+		this.$body.find(".hq-flow").html(agents.filter((a) => a.agent_class === "Primary").map((a) => this.card(a)).join(""));
+		this.$body.find(".hq-aux").html(agents.filter((a) => a.agent_class === "Auxiliary").map((a) => this.card(a)).join("") || `<div class="text-muted small">-</div>`);
+		this.$body.find(".hq-agent").on("click", (e) => frappe.set_route("List", "HQ Agent Task", { agent: e.currentTarget.dataset.agent }));
 	}
 
 	render_runs() {
-		const runs = this.data.runs || [];
+		const runs = this.data.runs || [], esc = frappe.utils.escape_html;
+		const $r = this.$body.find(".runs");
 		if (!runs.length) {
-			this.$runs.html(`<h6>${__("Runs")}</h6><div class="text-muted">${__("No runs yet. Click Run Now.")}</div>`);
+			$r.html(`<div class="text-muted small">${__("No runs yet.")}</div>`);
 			return;
 		}
-		this.$runs.html(
-			`<h6>${__("Recent runs (click to replay)")}</h6>` +
-				runs
-					.map(
-						(r) =>
-							`<div class="r" data-run="${r.name}"><span>${r.name} · ${frappe.utils.escape_html(r.status)}</span><span class="text-muted">${r.started_on ? frappe.datetime.prettyDate(r.started_on) : ""}</span></div>`
-					)
-					.join("")
+		$r.html(
+			runs
+				.map((r) => `<div class="r" data-run="${r.name}"><span>${r.name} · ${esc(r.status)} · ${__("qualified")} ${r.total_qualified || 0}</span><span class="text-muted">${r.started_on ? frappe.datetime.prettyDate(r.started_on) : ""}</span></div>`)
+				.join("")
 		);
-		this.$runs.find(".r").on("click", (e) => {
-			this.run_field.set_value($(e.currentTarget).attr("data-run"));
-			this.replay($(e.currentTarget).attr("data-run"));
-		});
-	}
-
-	// ------------------------------------------------------------ live events
-
-	bind_realtime() {
-		frappe.realtime.on("hq_agent_event", (d) => {
-			if (this.replaying || !this.data) return;
-			this.apply_event(d, true);
-			if (d.type === "run" && d.status !== "Running") this.refresh();
+		$r.find(".r").on("click", (e) => {
+			this.run_field.set_value(e.currentTarget.dataset.run);
+			this.replay(e.currentTarget.dataset.run);
 		});
 	}
 
 	node(agent) {
-		return this.$canvas.find(`.hq-node[data-agent="${CSS.escape(agent || "")}"]`);
+		return this.$body.find(`.hq-agent[data-agent="${CSS.escape(agent || "")}"]`);
 	}
 
-	set_state(agent, state) {
+	set_state(agent, state, text) {
 		const $n = this.node(agent);
 		if (!$n.length) return;
-		$n.removeClass("is-running is-done is-error");
-		if (state) $n.addClass("is-" + state);
+		const map = { running: ["Running", "run"], done: ["Completed", "good"], error: ["Failed", "bad"], idle: ["Idle", ""] };
+		const [label, cls] = map[state] || map.idle;
+		$n.toggleClass("is-running", state === "running").toggleClass("is-error", state === "error");
+		$n.find(".st").attr("class", `hq-pill st ${cls}`).find(".stt").text(__(label));
+		if (text !== undefined) $n.find(".cur").text(text || "-");
 	}
 
-	flash_tool(agent, tool) {
-		const $t = this.$canvas.find(`.hq-tool[data-tool="${CSS.escape(tool)}"]`);
-		const $e = this.$canvas.find(`.hq-edge[data-agent="${CSS.escape(agent || "")}"][data-tool="${CSS.escape(tool)}"]`);
-		$t.addClass("is-active");
-		$e.addClass("is-active");
-		const key = agent + "|" + tool;
-		clearTimeout(this.timers[key]);
-		this.timers[key] = setTimeout(() => {
-			$t.removeClass("is-active");
-			$e.removeClass("is-active");
-		}, 1400);
-	}
-
-	apply_event(d, live) {
+	apply_event(d) {
 		if (d.type === "task") {
-			this.set_state(d.agent, d.status === "Running" ? "running" : d.status === "Failed" ? "error" : "done");
-		} else if (d.type === "stage") {
-			this.set_state(d.agent, "running");
-		} else if (d.type === "log") {
-			if (d.agent && d.step_type !== "Info") this.set_state(d.agent, d.step_type === "Error" ? "error" : "running");
-			if (d.step_type === "Info" && /^Task (Completed|Skipped)/.test(d.snippet || "")) this.set_state(d.agent, "done");
-			if (d.step_type === "Info" && /^Task Failed/.test(d.snippet || "")) this.set_state(d.agent, "error");
-			if (d.tool_name && d.step_type === "Tool Call") this.flash_tool(d.agent, d.tool_name);
-			this.add_feed(d, live);
+			this.set_state(d.agent, d.status === "Running" ? "running" : d.status === "Failed" ? "error" : "done", d.status === "Running" ? d.prospect || "" : "");
+		} else if (d.type === "log" && d.agent) {
+			if (d.step_type === "Tool Call") this.set_state(d.agent, "running", d.tool_name);
+			else if (d.step_type === "Error") this.set_state(d.agent, "error");
+			if (["Milestone", "Error", "Budget", "Tool Call"].includes(d.step_type)) this.add_feed(d);
 		}
 	}
 
-	add_feed(d, live) {
+	add_feed(d) {
 		const esc = frappe.utils.escape_html;
-		const when = d.ts ? frappe.datetime.str_to_user(d.ts).split(" ").pop() : "";
 		const label = d.step_type + (d.tool_name ? " · " + d.tool_name : "");
-		const html = `<div class="row ${d.step_type === "Error" ? "err" : ""}"><b>${esc(d.agent || "HQ")}</b> <span class="text-muted">${esc(label)} ${when}</span><div class="m">${esc((d.snippet || "").slice(0, 200))}</div></div>`;
-		this.$feed.prepend(html);
-		const rows = this.$feed.children();
-		if (rows.length > 120) rows.slice(120).remove();
+		const $f = this.$body.find(".hq-feed-small");
+		$f.prepend(`<div class="r ${d.step_type === "Error" ? "err" : ""}"><b>${esc(d.agent || "HQ")}</b> <span class="text-muted">${esc(label)}</span><div>${esc((d.snippet || "").slice(0, 220))}</div></div>`);
+		$f.children().slice(150).remove();
 	}
-
-	// ------------------------------------------------------------ replay
 
 	stop_replay() {
 		this.replay_token++;
 		this.replaying = false;
-		this.$status.text("");
+		this.$body.find(".replay-status").text("");
 		this.refresh();
 	}
 
 	replay(run) {
 		run = run || this.run_field.get_value() || ((this.data && this.data.runs[0]) || {}).name;
-		if (!run) {
-			frappe.msgprint(__("No run to replay yet."));
-			return;
-		}
+		if (!run) return frappe.msgprint(__("No run to replay yet."));
 		frappe.call("savyant_hq.api.get_run_logs", { run }).then((r) => {
 			const logs = r.message || [];
-			if (!logs.length) {
-				frappe.msgprint(__("This run has no recorded steps."));
-				return;
-			}
+			if (!logs.length) return frappe.msgprint(__("This run has no recorded steps."));
 			const token = ++this.replay_token;
 			this.replaying = true;
-			this.render_map();
-			this.$canvas.find(".hq-node").removeClass("is-running is-done is-error");
-			this.$feed.empty();
-
+			this.render_agents();
+			this.$body.find(".hq-agent").each((_, el) => this.set_state(el.dataset.agent, "idle", ""));
+			this.$body.find(".hq-feed-small").empty();
 			const times = logs.map((l) => frappe.datetime.str_to_obj(l.creation).getTime());
-			const total = Math.max(1, times[times.length - 1] - times[0]);
-			const factor = 60000 / total; // squeeze the whole run into about one minute
+			const factor = 60000 / Math.max(1, times[times.length - 1] - times[0]);
 			let i = 0;
 			const step = () => {
 				if (token !== this.replay_token) return;
 				if (i >= logs.length) {
 					this.replaying = false;
-					this.$status.text(__("Replay of {0} finished", [run]));
+					this.$body.find(".replay-status").text(__("Replay of {0} finished", [run]));
 					return;
 				}
 				const l = logs[i];
-				this.apply_event({ type: "log", agent: l.agent, step_type: l.step_type, tool_name: l.tool_name, snippet: l.content, ts: l.creation }, false);
-				this.$status.text(__("Replaying {0} · {1} · step {2}/{3}", [run, frappe.datetime.str_to_user(l.creation), i + 1, logs.length]));
-				const next = i + 1 < logs.length ? (times[i + 1] - times[i]) * factor : 0;
+				if (l.agent) {
+					if (/^Task Completed|^Task Skipped/.test(l.content || "")) this.set_state(l.agent, "done");
+					else if (/^Task Failed/.test(l.content || "") || l.step_type === "Error") this.set_state(l.agent, "error");
+					else this.set_state(l.agent, "running", l.tool_name || "");
+				}
+				if (["Milestone", "Error", "Budget", "Tool Call"].includes(l.step_type)) this.add_feed({ agent: l.agent, step_type: l.step_type, tool_name: l.tool_name, snippet: l.content });
+				this.$body.find(".replay-status").text(__("Replaying {0} · step {1}/{2} · sped up", [run, i + 1, logs.length]));
+				const gap = i + 1 < logs.length ? (times[i + 1] - times[i]) * factor : 0;
 				i++;
-				setTimeout(step, Math.min(1500, Math.max(35, next)));
+				setTimeout(step, Math.min(1500, Math.max(35, gap)));
 			};
 			step();
 		});

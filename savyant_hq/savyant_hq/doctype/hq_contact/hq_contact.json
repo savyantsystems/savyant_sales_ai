@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "autoname": "CONT-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "prospect",
+  "contact_name",
+  "designation",
+  "department",
+  "decision_maker_relevance",
+  "cb_59",
+  "public_profile_url",
+  "source_url",
+  "contact_verification_status",
+  "sb_60",
+  "business_email",
+  "email_source_url",
+  "email_verification_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Prospect",
+   "options": "HQ Prospect",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Designation"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "decision_maker_relevance",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Decision Maker Relevance",
+   "options": "High\nMedium\nLow"
+  },
+  {
+   "fieldname": "cb_59",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "public_profile_url",
+   "fieldtype": "Data",
+   "label": "Public Profile Url",
+   "options": "URL"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Contact Source URL",
+   "options": "URL"
+  },
+  {
+   "default": "Unverified",
+   "fieldname": "contact_verification_status",
+   "fieldtype": "Select",
+   "label": "Contact Verification Status",
+   "options": "Unverified\nVerified on Source Page"
+  },
+  {
+   "fieldname": "sb_60",
+   "fieldtype": "Section Break",
+   "label": "Email"
+  },
+  {
+   "fieldname": "business_email",
+   "fieldtype": "Data",
+   "label": "Business Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_source_url",
+   "fieldtype": "Data",
+   "label": "Email Source Url",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "default": "Not Published",
+   "fieldname": "email_verification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Email Verification Status",
+   "options": "Not Published\nVerified on Source Page\nRejected - Not on Source Page",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Contact",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "contact_name"
+}

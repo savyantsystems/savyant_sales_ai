@@ -3,3 +3,8 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+savyant_hq.patches.v2_0.five_agent_statuses
+savyant_hq.patches.v2_0.seed_v2_settings
+savyant_hq.patches.v2_0.blocked_setup_failures
+savyant_hq.patches.v2_0.gemini_prices
+savyant_hq.patches.v2_0.gemini_current_models

@@ -1,0 +1,328 @@
+{
+ "app": "savyant_hq",
+ "charts": [],
+ "content": "[{\"id\": \"shq0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Savyant HQ: AI Sales Department</b></span>\", \"col\": 12}}, {\"id\": \"shq0002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HQ Overview\", \"col\": 3}}, {\"id\": \"shq0003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Agent Map\", \"col\": 3}}, {\"id\": \"shq0004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Office (3D)\", \"col\": 3}}, {\"id\": \"shq0005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Live Activity\", \"col\": 3}}, {\"id\": \"shq0006\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Outreach Drafts\", \"col\": 3}}, {\"id\": \"shq0007\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead Discovery\", \"col\": 3}}, {\"id\": \"shq0008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Knowledge Base\", \"col\": 3}}, {\"id\": \"shq0009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HQ Settings\", \"col\": 3}}, {\"id\": \"shq0010\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"shq0011\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Records, Reports & Setup</b></span>\", \"col\": 12}}, {\"id\": \"shq0012\", \"type\": \"card\", \"data\": {\"card_name\": \"Leads\", \"col\": 4}}, {\"id\": \"shq0013\", \"type\": \"card\", \"data\": {\"card_name\": \"Outreach\", \"col\": 4}}, {\"id\": \"shq0014\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"shq0015\", \"type\": \"card\", \"data\": {\"card_name\": \"Agents & Monitoring\", \"col\": 4}}, {\"id\": \"shq0016\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-26 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Savyant HQ",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leads",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Prospect",
+   "link_count": 0,
+   "link_to": "HQ Prospect",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Company Intelligence",
+   "link_count": 0,
+   "link_to": "HQ Company Intelligence",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Contact",
+   "link_count": 0,
+   "link_to": "HQ Contact",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Lead Score",
+   "link_count": 0,
+   "link_to": "HQ Lead Score",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Outreach",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Outreach Draft",
+   "link_count": 0,
+   "link_to": "HQ Outreach Draft",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Review",
+   "link_count": 0,
+   "link_to": "HQ Review",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Human Approval",
+   "link_count": 0,
+   "link_to": "HQ Human Approval",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Reply",
+   "link_count": 0,
+   "link_to": "HQ Reply",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "HQ Lead Ranking",
+   "link_count": 0,
+   "link_to": "HQ Lead Ranking",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "HQ Prospect",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "HQ Sales Funnel",
+   "link_count": 0,
+   "link_to": "HQ Sales Funnel",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "HQ Prospect",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "HQ Pipeline Analytics",
+   "link_count": 0,
+   "link_to": "HQ Pipeline Analytics",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "HQ Prospect",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "HQ Agent Performance Report",
+   "link_count": 0,
+   "link_to": "HQ Agent Performance Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "HQ Agent Performance",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agents & Monitoring",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Agent",
+   "link_count": 0,
+   "link_to": "HQ Agent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Run",
+   "link_count": 0,
+   "link_to": "HQ Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Agent Task",
+   "link_count": 0,
+   "link_to": "HQ Agent Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Agent Log",
+   "link_count": 0,
+   "link_to": "HQ Agent Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Agent Performance",
+   "link_count": 0,
+   "link_to": "HQ Agent Performance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Daily Brief",
+   "link_count": 0,
+   "link_to": "HQ Daily Brief",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Settings",
+   "link_count": 0,
+   "link_to": "HQ Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HQ Knowledge Item",
+   "link_count": 0,
+   "link_to": "HQ Knowledge Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-26 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "Savyant HQ",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 31.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "HQ Overview",
+   "link_to": "hq-overview",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "label": "Agent Map",
+   "link_to": "hq-agent-map",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "label": "Office (3D)",
+   "link_to": "hq-office",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "label": "Live Activity",
+   "link_to": "hq-live",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "label": "Outreach Drafts",
+   "link_to": "hq-outreach",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Lead Discovery",
+   "link_to": "HQ Prospect",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Knowledge Base",
+   "link_to": "HQ Knowledge Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "label": "HQ Settings",
+   "link_to": "HQ Settings",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Savyant HQ",
+ "type": "Workspace"
+}

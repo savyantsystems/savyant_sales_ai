@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "autoname": "REVIEW-.#####",
+ "creation": "2026-11-26 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "outreach_draft",
+  "prospect",
+  "reviewer_agent",
+  "task",
+  "revision_round",
+  "cb_71",
+  "review_result",
+  "review_score",
+  "compliance_risk",
+  "spam_risk",
+  "sb_72",
+  "research_accuracy",
+  "personalization",
+  "business_relevance",
+  "cb_73",
+  "professional_quality",
+  "value_proposition",
+  "cta_quality",
+  "sb_74",
+  "issues",
+  "unsupported_claims",
+  "feedback",
+  "revision_instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "outreach_draft",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Outreach Draft",
+   "options": "HQ Outreach Draft",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prospect",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Prospect",
+   "options": "HQ Prospect"
+  },
+  {
+   "fieldname": "reviewer_agent",
+   "fieldtype": "Link",
+   "label": "Reviewer Agent",
+   "options": "HQ Agent"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "HQ Agent Task"
+  },
+  {
+   "fieldname": "revision_round",
+   "fieldtype": "Int",
+   "label": "Revision Round"
+  },
+  {
+   "fieldname": "cb_71",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Review Result",
+   "options": "APPROVED\nREVISION REQUIRED\nREJECTED"
+  },
+  {
+   "bold": 1,
+   "fieldname": "review_score",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Review Score"
+  },
+  {
+   "fieldname": "compliance_risk",
+   "fieldtype": "Check",
+   "label": "Compliance Risk"
+  },
+  {
+   "fieldname": "spam_risk",
+   "fieldtype": "Select",
+   "label": "Spam Risk",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fieldname": "sb_72",
+   "fieldtype": "Section Break",
+   "label": "Scores"
+  },
+  {
+   "fieldname": "research_accuracy",
+   "fieldtype": "Int",
+   "label": "Research Accuracy (25)"
+  },
+  {
+   "fieldname": "personalization",
+   "fieldtype": "Int",
+   "label": "Personalization (20)"
+  },
+  {
+   "fieldname": "business_relevance",
+   "fieldtype": "Int",
+   "label": "Business Relevance (20)"
+  },
+  {
+   "fieldname": "cb_73",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "professional_quality",
+   "fieldtype": "Int",
+   "label": "Professional Communication (15)"
+  },
+  {
+   "fieldname": "value_proposition",
+   "fieldtype": "Int",
+   "label": "Value Proposition (10)"
+  },
+  {
+   "fieldname": "cta_quality",
+   "fieldtype": "Int",
+   "label": "CTA Quality (10)"
+  },
+  {
+   "fieldname": "sb_74",
+   "fieldtype": "Section Break",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "issues",
+   "fieldtype": "Long Text",
+   "label": "Issues"
+  },
+  {
+   "fieldname": "unsupported_claims",
+   "fieldtype": "Long Text",
+   "label": "Unsupported Claims"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Long Text",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "revision_instructions",
+   "fieldtype": "Long Text",
+   "label": "Revision Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-26 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Savyant HQ",
+ "name": "HQ Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Approver"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Sales User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HQ Viewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
